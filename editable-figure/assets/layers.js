@@ -331,8 +331,11 @@ function rowAppearance(plan, row) {
   if(plan.axes.X.space?.kind==="polar"&&enc.x!=null)polarReadout(plan,row,info);
   else for (const k of ["x", "y", "x2", "y2"]) {
     if (enc[k] == null) continue;
-    if (enc[k]?.frame != null)
-      info.push(k.toUpperCase() + " 固定在绘图区 " + round(enc[k].frame * 100) + "%");
+    if (enc[k]?.frame != null) {
+      const {frame, offset} = enc[k];
+      info.push(k.toUpperCase() + " 固定在绘图区 " + round(frame * 100) + "%" +
+        (offset ? " " + (offset > 0 ? "+" : "") + round(offset) + " px" : ""));
+    }
     else info.push(k.toUpperCase() + " " + field(row, enc[k]));
   }
   if (enc.weights != null) info.push("三项权重 " + spaceDatum(row, enc, false).map(round).join(" / "));

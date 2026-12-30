@@ -211,6 +211,7 @@ function panelShortcuts(pane,o) {
       if (colors) {colors.open=false;move(colors);}
     }
     if (o && ["bar","series","group"].includes(o.kind)) move(primaryBlock(pane,"柱组布局"));
+    if (o?.scope==="layer") move(primaryBlock(pane,"贴边定位"));
     if (o?.kind==="text") move(primaryBlock(pane,"逐字编辑"));
     if (o?.kind==="cell" && box.querySelector(".mappedField")) pane.querySelector(".mappingNote")?.remove();
   }

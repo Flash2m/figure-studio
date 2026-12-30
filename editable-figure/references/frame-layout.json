@@ -1,0 +1,61 @@
+{
+  "version":1, "name":"贴边排版练习",
+  "figures":[{
+    "name":"双栏读数与图例","type":"layers","synthetic":true,
+    "title":"Service metrics by site","subtitle":"Simulated data   ·   Each line connects two visits to the same site",
+    "source":"仅供排版练习。各站点两次模拟测量，左栏为分钟，右栏为完成百分比。",
+    "frame":{"x":154,"y":190,"w":690,"h":304,"xGap":46,"expand":true},
+    "bands":{"x":[{"id":"time","name":"耗时","weight":1},{"id":"rate","name":"完成率","weight":1}]},
+    "xRange":[0,40,10],"yLabels":["Riverside","North Hill","Park Street","West Gate","East Lake"],
+    "axisStyle":{"x":{"band":"time","grid":true},"y":{"hide":true,"grid":false}},
+    "axes":[{"id":"pct","name":"完成率","side":"bottom","range":[50,100,10],"style":{"band":"rate","grid":true}}],
+    "groups":[{"id":"first","name":"Visit 1","color":"#148276"},{"id":"last","name":"Visit 2","color":"#6342A6"}],
+    "legend":"none",
+    "data":{
+      "rows":[
+        {"id":"a","name":"Riverside","row":0,"time":29,"later":22,"pct":65,"after":78,"v1":"first","v2":"last"},
+        {"id":"b","name":"North Hill","row":1,"time":13,"later":9,"pct":79,"after":94,"v1":"first","v2":"last"},
+        {"id":"c","name":"Park Street","row":2,"time":22,"later":26,"pct":75,"after":68,"v1":"first","v2":"last"},
+        {"id":"d","name":"West Gate","row":3,"time":34,"later":21,"pct":61,"after":88,"v1":"first","v2":"last"},
+        {"id":"e","name":"East Lake","row":4,"time":19,"later":11,"pct":84,"after":96,"v1":"first","v2":"last"}
+      ],
+      "key1":[{"id":"first","label":"Visit 1"}],"key2":[{"id":"last","label":"Visit 2"}],
+      "header":[{"id":"units","time":"Turnaround (min)","pct":"Completion (%)"}]
+    },
+    "layers":[
+      {"id":"site","name":"站点名称","mark":"text","data":"rows",
+       "encode":{"x":{"frame":0,"offset":-20},"y":"row","text":"name"},
+       "style":{"size":17,"dy":6,"align":"end","avoid":false,"leader":false}},
+      {"id":"timeHead","name":"耗时标题","mark":"text","data":"header",
+       "encode":{"x":{"frame":0.5},"y":{"frame":1,"offset":-27},"text":"time"},
+       "style":{"size":19,"bold":true,"avoid":false,"leader":false}},
+      {"id":"rule","name":"耗时分栏线","mark":"rule","data":"header","clip":false,
+       "encode":{"x":{"frame":0,"offset":2},"x2":{"frame":1,"offset":-2},"y":{"frame":1,"offset":-13}},
+       "style":{"thick":2.5,"color":"#96A5BB"}},
+      {"id":"pctHead","name":"完成率标题","mark":"text","data":"header","xAxis":"pct",
+       "encode":{"x":{"frame":0.5},"y":{"frame":1,"offset":-27},"text":"pct"},
+       "style":{"size":19,"bold":true,"avoid":false,"leader":false}},
+      {"id":"rule2","name":"完成率分栏线","mark":"rule","data":"header","clip":false,"xAxis":"pct",
+       "encode":{"x":{"frame":0,"offset":2},"x2":{"frame":1,"offset":-2},"y":{"frame":1,"offset":-13}},
+       "style":{"thick":2.5,"color":"#96A5BB"}},
+      {"id":"keyA","name":"首次图例点","mark":"point","data":"key1","layout":{"node":true},"clip":false,
+       "encode":{"x":{"frame":0,"offset":-92},"y":{"frame":1,"offset":-65},"group":"id"},
+       "style":{"point":7}},
+      {"id":"keyAText","name":"首次图例字","mark":"text","data":"key1","layout":{"nodes":"keyA","from":"id"},
+       "encode":{"x":{"frame":0,"offset":-92},"y":{"frame":1,"offset":-65},"text":"label"},
+       "style":{"fromAnchor":"center","dx":14,"dy":5,"align":"start","size":16,"avoid":false,"leader":false}},
+      {"id":"keyB","name":"复访图例点","mark":"point","data":"key2","layout":{"node":true},"clip":false,
+       "encode":{"x":{"frame":0,"offset":6},"y":{"frame":1,"offset":-65},"group":"id"},
+       "style":{"point":7,"marker":"square"}},
+      {"id":"keyBText","name":"复访图例字","mark":"text","data":"key2","layout":{"nodes":"keyB","from":"id"},
+       "encode":{"x":{"frame":0,"offset":6},"y":{"frame":1,"offset":-65},"text":"label"},
+       "style":{"fromAnchor":"center","dx":14,"dy":5,"align":"start","size":16,"avoid":false,"leader":false}},
+      {"id":"timePair","name":"耗时变化","mark":"rule","data":"rows","encode":{"x":"time","x2":"later","y":"row"},"style":{"thick":3,"color":"#A8B3C5"}},
+      {"id":"ratePair","name":"完成率变化","mark":"rule","data":"rows","xAxis":"pct","encode":{"x":"pct","x2":"after","y":"row"},"style":{"thick":3,"color":"#A8B3C5"}},
+      {"id":"obs0","name":"首次耗时","mark":"point","data":"rows","encode":{"x":"time","y":"row","group":"v1"},"style":{"point":7.5,"marker":"circle"}},
+      {"id":"obs1","name":"复访耗时","mark":"point","data":"rows","encode":{"x":"later","y":"row","group":"v2"},"style":{"point":7.5,"marker":"square"}},
+      {"id":"obs2","name":"首次完成率","mark":"point","data":"rows","xAxis":"pct","encode":{"x":"pct","y":"row","group":"v1"},"style":{"point":7.5,"marker":"circle"}},
+      {"id":"obs3","name":"复访完成率","mark":"point","data":"rows","xAxis":"pct","encode":{"x":"after","y":"row","group":"v2"},"style":{"point":7.5,"marker":"square"}}
+    ]
+  }]
+}

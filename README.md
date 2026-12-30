@@ -6,6 +6,10 @@
 
 [**下载五图示例**](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-demo.html) · [**下载离线图鉴**](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-gallery.zip) · [**只下载技能**](https://github.com/Flash2m/figure-studio/releases/latest/download/editable-figure.zip)
 
+<!-- figure-studio-release -->
+> **[v0.2.0](https://github.com/Flash2m/figure-studio/releases/tag/v0.2.0) · 本版更新**　调整轴长时，分栏线、图例点和行名可与绘图区保持固定间距。构建时和「版面检查」会提示可能随轴长漂移的轴外常量。
+<!-- /figure-studio-release -->
+
 ![Figure Studio 实际编辑界面。左侧是图集和图层，中间是 6,400 个模拟点，右侧可直接调整坐标轴。](docs/images/studio.png)
 
 ## 让 AI 帮你安装
@@ -108,6 +112,19 @@ python -B editable-figure/scripts/build.py --input edited.json -o revision.html
 ```
 
 输出默认使用新文件名。`--only 2` 只取图集的第二张图。保留最新的 HTML 或项目 JSON，交付成图可用「导出图片」选择 SVG 或 PNG。
+
+### 调整轴长时保持间距
+
+用[双栏模拟图](editable-figure/references/frame-layout.json)试调。点「绘图区」后拖右边和底边的控制点。数据点跟随刻度，两条分栏线始终在各自绘图区上方 13 px。点击分栏线，选「整层 → 贴边定位」可改这个间距。
+
+```sh
+python -B editable-figure/scripts/build.py --input editable-figure/references/frame-layout.json -o panels.html
+python -B editable-figure/scripts/build.py --input saved.html --check-layout
+```
+
+构建时会提示可疑的轴外常量和裁剪设置。第二条命令只读检查已有文件。浏览器中的「版面检查」可按当前范围定位轴外常量。提示不会改写数据，有意使用的轴外数值可以保留。旧 HTML 自带原编辑器，按[更新说明](INSTALL.md#maintenance)安装新版后另存重建。需要固定间距的旧图层请按[贴边定位](editable-figure/references/coordinates.md#贴边定位)调整绑定，仍需实际试调和检查重叠。
+
+![双栏模拟图的分栏线与整层贴边定位设置](docs/images/frame-layout.png)
 
 ## 示例画廊
 

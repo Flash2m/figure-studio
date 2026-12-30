@@ -2,6 +2,59 @@
 import math
 import re
 
+def placement_warnings(f):
+    """Flag possible layout mistakes, without interpreting measurements as decoration."""
+    if f["type"] != "layers":
+        return
+    edits = f.get("edits", {})
+    axes = {}
+    for key in "xy":
+        if f.get(key+"Range") and not f.get("transforms"):
+            axes[key] = (f[key+"Range"], f.get("axisStyle", {}).get(key, {}))
+    for axis in f.get("axes", []) + edits.get("addedAxes", []):
+        if axis.get("range"):
+            axes[axis["id"]] = (axis["range"], axis.get("style", {}))
+
+    for layer in f["layers"]:
+        override = edits.get("L."+layer["id"], {})
+        mark = layer["mark"]
+        if (layer.get("space") or mark == "path" or override.get("hide")
+                or edits.get("K."+mark, {}).get("hide")):
+            continue
+        clip = override.get("clip", layer.get("clip", mark != "text"))
+        layout = layer.get("layout") or {}
+        if layout.get("nodes") and mark in ("text", "point"):
+            # A linked label can retain fallback coordinates for unlinking.
+            position = {**layer.get("style", {}), **override}
+            if position.get("follow", True) and position.get("fromAnchor", "source") != "source":
+                continue
+        issues = []
+        for ch in ("x", "x2", "y", "y2"):
+            value = layer["encode"].get(ch)
+            key = ch[0]
+            if isinstance(value, dict):
+                pos = value["frame"]
+                offset = override.get("frameOffset"+ch.upper(), value.get("offset", 0))
+                along = offset if key == "x" else -offset
+                if clip and ((pos == 0 and along < 0) or (pos == 1 and along > 0)):
+                    issues.append(f"{ch} 锚点在区外，检查「裁剪至绘图区」")
+                continue
+            token = override.get(key+"Axis", layer.get(key+"Axis", key))
+            if type(value) not in (int, float) or token not in axes:
+                continue
+            bounds, style = axes[token]
+            ident = "axis"+token if token in ("x","y") else "axis."+token
+            style = {**style, **edits.get(ident, {})}
+            if ((style.get("syncAxis") and style.get("syncRange", True))
+                    or style.get("alignMode", "off") != "off" or style.get("compactBy")):
+                continue  # only report static numeric ranges
+            lo, hi = style.get("min", bounds[0]), style.get("max", bounds[1])
+            if not lo <= value <= hi:
+                hidden = "隐藏" if style.get("hide") else ""
+                issues.append(f"{ch}={value} 超出{hidden}轴 {token} [{lo}, {hi}]，改轴长时会随比例移动")
+        if issues:
+            yield "L." + layer["id"] + "  " + " · ".join(issues)
+
 def check_stops(stops,lo,hi,need,mid=None):
     values=[lo,hi]+([] if mid is None else [mid])
     need(isinstance(stops,list),"Expected color stops array")
@@ -311,6 +364,17 @@ def check_layers(f, need, safe_style):
         need(0 <= style.get("smooth",0) <= 100, "Smooth must be 0 to 100")
         need(0 <= style.get("opacity",1) <= 1, "Opacity must be 0 to 1")
         mapping = layer["encode"]
+        edits = f.get("edits",{}).get("L."+key,{})
+        for ch in ("x","x2","y","y2"):
+            binding = mapping.get(ch)
+            if isinstance(binding,dict):
+                need(set(binding)<={"frame","offset"} and number(binding.get("frame"))
+                     and 0<=binding["frame"]<=1 and number(binding.get("offset",0)),
+                     f"Expected frame in [0,1] and optional finite pixel offset at {key}.{ch}")
+            prop = "frameOffset"+ch.upper()
+            if prop in edits:
+                need(isinstance(binding,dict) and number(edits[prop]),
+                     f"Expected a finite offset on an existing frame anchor at {key}.{ch}")
         from channels import check_channels
         check_channels(f,layer,tables[layer["data"]],need,number,color,valid_range,check_stops)
         for row in tables[layer["data"]]:
@@ -323,10 +387,7 @@ def check_layers(f, need, safe_style):
             for k in ("x","x2","y","y2"):
                 if k in mapping:
                     binding = mapping[k]
-                    if isinstance(binding,dict):
-                        need(set(binding)=={"frame"} and number(binding["frame"]) and 0<=binding["frame"]<=1,
-                             f"Expected normalized frame position for {k} at {at}")
-                    else:
+                    if not isinstance(binding,dict):
                         need(number(read(k)), f"Missing or nonnumeric {k} at {at}")
             if space=="ternary" and mark!="path":
                 for k in ("weights","weights2"):

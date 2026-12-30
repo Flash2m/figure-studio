@@ -83,9 +83,33 @@ function kindMappingPanels(bindings) {
   }
   return out;
 }
+const frameChannels = ["x","x2","y","y2"];
+const frameOffsetKey = ch => "frameOffset" + ch.toUpperCase();
+function positionChannels(o) {
+  const {spec, val} = o;
+  if (spec.space || spec.mark === "path") return [];
+  const link = spec.layout;
+  if (!link?.nodes || val.follow === false) return frameChannels;
+  // An attached endpoint uses its node port instead of the fallback position.
+  if (!link.to && val.fromAnchor !== "source" && (o.mark === "text" || o.mark === "point")) return [];
+  if (link.to) return frameChannels.filter(ch => {
+    const end = ch.length === 2;
+    return (end ? val.toAnchor : val.fromAnchor) === "source" ||
+      (!end && spec.encode[ch+"2"] == null && val.toAnchor === "source");
+  });
+  return frameChannels;
+}
 function encodedSpec(spec) {
-  const values = E["L." + spec.id]?.channels;
-  return values ? { ...spec, encode: { ...spec.encode, ...values } } : spec;
+  const edit = E["L." + spec.id];
+  if (!edit) return spec;
+  let encode = edit.channels && { ...spec.encode, ...edit.channels };
+  for (const ch of frameChannels) {
+    const offset = edit[frameOffsetKey(ch)];
+    if (spec.encode[ch]?.frame == null || !Number.isFinite(offset)) continue;
+    encode ??= { ...spec.encode };
+    encode[ch] = { ...spec.encode[ch], offset };
+  }
+  return encode ? { ...spec, encode } : spec;
 }
 function scaleDefaults(spec) {
   const d = {};

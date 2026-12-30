@@ -6,6 +6,10 @@
 
 [Try five figures](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-demo.html) · [Get the full gallery](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-gallery.zip) · [Download the skill](https://github.com/Flash2m/figure-studio/releases/latest/download/editable-figure.zip)
 
+<!-- figure-studio-release -->
+> **[v0.2.0](https://github.com/Flash2m/figure-studio/releases/tag/v0.2.0) · What's new**　Keep header rules, legend markers and row labels a fixed distance from the plot when resizing. The builder and layout review flag out-of-range constants that may drift.
+<!-- /figure-studio-release -->
+
 ![The offline editor showing 6,400 synthetic points, figure thumbnails, layers and axis controls](docs/images/studio.png)
 
 ## Ask your agent to install it
@@ -62,6 +66,21 @@ To keep editing programmatically, use your most recent saved copy as the input. 
 python -B editable-figure/scripts/build.py --input saved.html --extract -o edited.json
 python -B editable-figure/scripts/build.py --input edited.json -o revision.html
 ```
+
+## Keep spacing when axes change
+
+Try the [two-panel example](editable-figure/references/frame-layout.json). Select **绘图区** and drag the right and bottom handles. Points follow the scales while each header rule stays 13 px above its panel. Select a rule and choose **整层 → 贴边定位** to edit its offsets.
+
+```sh
+python -B editable-figure/scripts/build.py --input editable-figure/references/frame-layout.json -o panels.html
+python -B editable-figure/scripts/build.py --input saved.html --check-layout
+```
+
+The builder flags constant positions outside numeric ranges and possible clipping. The second command checks an existing file without writing it. Use **版面检查** in the editor to locate out-of-range constants at the current axis limits. Warnings leave intentional placements intact. Older HTML files keep their original editor. [Update the skill](INSTALL.md#maintenance) and rebuild to a new filename. For fixed spacing in existing layers, [adjust their bindings](editable-figure/references/coordinates.md#贴边定位) and check for overlap after resizing.
+
+![The two-panel example with layer offsets for a header rule](docs/images/frame-layout.png)
+
+## Example gallery
 
 | Distributions | Circular links | Clustered heatmap |
 | :---: | :---: | :---: |

@@ -21,6 +21,7 @@
 !/examples/response.json
 /tests/*
 !/tests/test_install.py
+!/tests/test_layout.py
 
 __pycache__/
 *.py[cod]

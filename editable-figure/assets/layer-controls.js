@@ -59,6 +59,19 @@ function layerMembers(o) {
       "</select>",
   );
 }
+function frameAnchorPanel(o) {
+  const {encode} = o.spec;
+  let fields = "";
+  for (const ch of positionChannels(o)) {
+    if (encode[ch]?.frame == null) continue;
+    const {frame, offset = 0} = encode[ch];
+    const extent = Math.max(4000, Math.abs(offset));
+    fields += controls(o.id, o.val).num(frameOffsetKey(ch),
+      ch.toUpperCase() + " " + round(frame*100) + "% 偏移 px", -extent, extent, "any", offset, false);
+  }
+  return fields ? section("贴边定位", fields +
+    "<small>相对当前分区，X 从左到右、Y 从下到上。偏移正值向右、向下，调整轴长时保留间距。区外内容需关闭图层裁剪。</small>",false) : "";
+}
 function markControls(o) {
   const { val: v, scope, mark, id, spec } = o;
   const { size, angle, color, opacity, thick, marker, dash, bool, num, choice } = controls(id, v);
@@ -70,7 +83,7 @@ function markControls(o) {
     (mark === "path" ? vertexPanel(o) : "") +
     ownerPanel(o) +
     (mark === "text" ? constraintPanel(o) : "") +
-    (layer ? layerRollup(o) + axisBindingPanel(o) + regionList(spec) + transformPanels(spec.data) : "");
+    (layer ? layerRollup(o) + frameAnchorPanel(o) + axisBindingPanel(o) + regionList(spec) + transformPanels(spec.data) : "");
   if (single) out += (selected.length<=1 ? rowPicker([o.id]) : "") + bundleTools(o);
   if (scope === "kind") {
     const items = orderedLayers()

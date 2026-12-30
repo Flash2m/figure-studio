@@ -170,7 +170,9 @@ def main():
     src=ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--demo",action="store_true")
     src.add_argument("--input",type=Path)
-    ap.add_argument("-o","--output",type=Path,required=True)
+    dest=ap.add_mutually_exclusive_group(required=True)
+    dest.add_argument("-o","--output",type=Path)
+    dest.add_argument("--check-layout",action="store_true",help="Report possible frame binding issues without writing a file")
     ap.add_argument("--only",type=int,help="1-based figure number")
     ap.add_argument("--extract",action="store_true",help="Write project JSON")
     ap.add_argument("--force",action="store_true")
@@ -184,6 +186,19 @@ def main():
         d["figures"]=[d["figures"][a.only-1]]
         d["active"]=0
         d["name"]=d["figures"][0]["name"]
+    if a.check_layout and (a.extract or a.force):
+        ap.error("--check-layout is read-only. Omit --extract and --force.")
+    if not a.extract:
+        from layers import placement_warnings
+        notes = [f"图 {i} · {f['name']} · {issue}"
+                 for i, f in enumerate(d["figures"], a.only or 1) for issue in placement_warnings(f)]
+        if notes:
+            print("排版提示（仅供复核，不修改工程）", *notes,
+                  "区外排版可用 frame + offset。保留有意的数值位置，另在浏览器试调轴长和间距。",
+                  sep="\n", file=sys.stderr)
+        if a.check_layout:
+            print(f"通用图层静态检查 · {len(notes)} 层需复核。未检查实际重叠和动态轴范围。")
+            return
     out=a.output
     need(out.suffix.lower()==(".json" if a.extract else ".html"),"Use .json for extract, .html for editor")
     payload=json.dumps(check(d),ensure_ascii=False,allow_nan=False,indent=2) if a.extract else build(d)

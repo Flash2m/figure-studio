@@ -243,7 +243,10 @@ function axis(key, range, categories, layout, spec, tables, main) {
     const t = (px - pos(v.min)) / (pos(v.max) - pos(v.min));
     return mapping.inverse(lo + t * (hi - lo));
   };
-  const bind = (row, ch, bias = 0) => (ch?.frame == null ? pos(field(row, ch), bias) : band.at(ch.frame));
+  // A frame anchor is local to the fitted band. Offset in SVG units after
+  // projection so a positive vertical offset always moves down the page.
+  const bind = (row, ch, bias = 0) => ch?.frame == null
+    ? pos(field(row, ch), bias) : band.at(ch.frame) + (ch.offset ?? 0);
   const vals = foldedTicks(tickValues(v, categories, layout),axisObject,v);
   const titleText = spec?.title ?? (extra ? "" : (f[key + "Title"] ?? ""));
   const gridName = (extra ? name + " · " : "") + (hor ? "纵向网格线" : "横向网格线");

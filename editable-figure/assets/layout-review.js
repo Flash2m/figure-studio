@@ -290,6 +290,16 @@ function inspectPageLayout(fitting = false, checkMarkers = false, sample = null,
     }
   }
   for (const o of records.values()) {
+    // Inspect the resolved axis, including a changed range or layer binding.
+    // Only constant positions can be layout hints. Never infer from data rows.
+    if (o.scope === "layer" && !o.val.hide && !o.val.clip && o.rows.length &&
+        !records.get("K."+o.mark)?.val.hide) {
+      for (const ch of positionChannels(o)) {
+        const n = o.spec.encode[ch], axis = o.axes[ch[0].toUpperCase()];
+        if (Number.isFinite(n) && !axis.discrete && (n < axis.v.min || n > axis.v.max))
+          add("anchor",o.id,ch,0);
+      }
+    }
     if (!o.blocked && !o.val.hide && !o.missing) {
       if (o.radiusOutside) add("outsideNode",o.id,"",0,o.refs?.[0]);
       if (o.independentColor && o.scope==="item" && !o.tone && !o.colorHighlight) {
@@ -301,7 +311,7 @@ function inspectPageLayout(fitting = false, checkMarkers = false, sample = null,
     if (o.areaIssue) add("constraint",o.id,"",0);
     if (o.relationIssue) add("relation",o.id,"",0);
   }
-  const rank = { outsideNode:2, groupColour:2, paper: 0, clip: 1, constraint: 2, relation: 2, overlap: 3, marker: 4,pointPair:5 };
+  const rank = { anchor:2, outsideNode:2, groupColour:2, paper: 0, clip: 1, constraint: 2, relation: 2, overlap: 3, marker: 4,pointPair:5 };
   return {
     groups: [...groups.values()].sort((a, b) => rank[a.type] - rank[b.type] || b.items.size - a.items.size),
     limited,
@@ -335,7 +345,7 @@ function markersAvailable(){
 function showLayoutReview(checkMarkers=false,checkPairs=false) {
   const { groups, limited, error } = readLayoutReview(checkMarkers,checkPairs);
   const sideName = { top: "上", bottom: "下", left: "左", right: "右" };
-  const typeName = { pointPair:"数据点可能重叠", outsideNode:"标记超出关联节点", groupColour:"独立颜色与组色不同", marker:"文字可能遮住数据点", constraint: "文字区域约束", relation: "联动与比例", clip: "绘图区裁剪", paper: "超出纸张", overlap: "文字可能重叠" };
+  const typeName = { anchor:"轴外常量", pointPair:"数据点可能重叠", outsideNode:"标记超出关联节点", groupColour:"独立颜色与组色不同", marker:"文字可能遮住数据点", constraint: "文字区域约束", relation: "联动与比例", clip: "绘图区裁剪", paper: "超出纸张", overlap: "文字可能重叠" };
   const shortName = (id) => {
     const o = rec.get(id);
     const text = o?.kind === "text" && o.val?.text;
@@ -345,6 +355,10 @@ function showLayoutReview(checkMarkers=false,checkPairs=false) {
   const go = (id, label, prop = "", action = "") =>
     `<button type="button" data-check-go="${esc(id)}" data-check-prop="${esc(prop)}" data-check-action="${esc(action)}" title="${esc(label)}">${esc(label)}</button>`;
   function target(g) {
+    if (g.type==="anchor") {
+      const id=rec.get(g.target).axes[g.side[0].toUpperCase()].id;
+      return go(id, "查看"+rec.get(id).name);
+    }
     if (g.type==="outsideNode") return go([...g.items.keys()][0],"查看半径","point");
     if (g.type==="groupColour") return go(g.second,"检查组色","color");
     if (g.type === "paper") return go("paper", "查看画布适配", "", "fitpaper");
@@ -377,7 +391,9 @@ function showLayoutReview(checkMarkers=false,checkPairs=false) {
     const samples = g.pairs||[...g.items];
     const count = samples.length;
     let desc = shortName(g.target);
-    if (g.type==="outsideNode") desc+=" · 可开启边界限制，或保留当前尺寸";
+    if (g.type==="anchor") desc+=" · "+g.side.toUpperCase()+" = "+rec.get(g.target).spec.encode[g.side]+
+      " 在轴范围外，调整轴长会改变离边距离。若需固定间距，请在源图层使用 frame 和 offset。";
+    else if (g.type==="outsideNode") desc+=" · 可开启边界限制，或保留当前尺寸";
     else if (g.type==="groupColour") desc+=" · "+shortName(g.second)+" 中有 "+count+" 项使用不同颜色";
     else if (g.type === "relation") {
       if (g.target==="paper") desc="记录归属";
