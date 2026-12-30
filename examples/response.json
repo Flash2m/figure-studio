@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "Response by day",
+  "figures": [
+    {
+      "type": "bar",
+      "name": "Group comparison",
+      "title": "Response by day",
+      "subtitle": "Synthetic data   ·   Mean ± SD   ·   4 observations per group",
+      "synthetic": true,
+      "source": "Synthetic observations. Each dot represents one value. No hypothesis tests.",
+      "xTitle": "Time",
+      "yTitle": "Response (a.u.)",
+      "yRange": [0, 16, 4],
+      "labels": ["Day 1", "Day 3", "Day 7"],
+      "groups": [
+        {
+          "id": "control",
+          "name": "Control",
+          "color": "#536DD6",
+          "values": [[3, 4, 5, 4], [5, 7, 6, 6], [7, 9, 8, 8]]
+        },
+        {
+          "id": "treated",
+          "name": "Treated",
+          "color": "#159F8C",
+          "values": [[4, 6, 5, 5], [7, 10, 8, 11], [10, 13, 14, 11]]
+        }
+      ]
+    }
+  ]
+}

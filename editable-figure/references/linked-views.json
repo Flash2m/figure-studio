@@ -1,0 +1,1286 @@
+{
+  "version": 1,
+  "name": "多视图联动练习",
+  "figures": [
+    {
+      "type": "layers",
+      "name": "双框与分组计数",
+      "title": "两次测量的分组计数",
+      "subtitle": "模拟数据 · 拖动任一框，两图按相同坐标各自统计。",
+      "source": "模拟数据。24 条配对记录。两图共享坐标轴范围和初始四条选区边界。图例和右侧计数柱都跟随初测框。选中右侧柱的整层可以切换为全表、可见或改用复测框。",
+      "synthetic": true,
+      "xRange": [
+        0,
+        12,
+        3
+      ],
+      "yRange": [
+        0,
+        12,
+        3
+      ],
+      "xTitle": "初测值 X",
+      "yTitle": "读数 Y",
+      "frame": {
+        "x": 85,
+        "y": 180,
+        "w": 914,
+        "h": 308,
+        "expand": true,
+        "xGap": 58
+      },
+      "axisStyle": {
+        "x": {
+          "color": "#1B354F",
+          "gridColor": "#DAE4ED",
+          "tick": 5,
+          "gap": 8,
+          "size": 14,
+          "thick": 1.25,
+          "gridWidth": 1,
+          "grid": false,
+          "titleGap": 54,
+          "band": "one",
+          "unit": "u"
+        },
+        "y": {
+          "color": "#1B354F",
+          "gridColor": "#DAE4ED",
+          "tick": 5,
+          "gap": 8,
+          "size": 14,
+          "thick": 1.25,
+          "gridWidth": 1,
+          "grid": false,
+          "titleGap": 54,
+          "across": "one",
+          "syncCross": true,
+          "syncAxis": "x",
+          "unit": "u"
+        }
+      },
+      "legend": "top",
+      "data": {
+        "samples": [
+          {
+            "id": "s1",
+            "name": "样本 1",
+            "x": 1.2,
+            "y": 2,
+            "u": 0.8,
+            "v": 1.1,
+            "g": "A"
+          },
+          {
+            "id": "s2",
+            "name": "样本 2",
+            "x": 2,
+            "y": 3.5,
+            "u": 2.3,
+            "v": 3.4,
+            "g": "A"
+          },
+          {
+            "id": "s3",
+            "name": "样本 3",
+            "x": 4.5,
+            "y": 2,
+            "u": 5.4,
+            "v": 2.6,
+            "g": "A"
+          },
+          {
+            "id": "s4",
+            "name": "样本 4",
+            "x": 3,
+            "y": 4.7,
+            "u": 4,
+            "v": 4.2,
+            "g": "A"
+          },
+          {
+            "id": "s5",
+            "name": "样本 5",
+            "x": 4.1,
+            "y": 5.4,
+            "u": 4.2,
+            "v": 4.5,
+            "g": "A"
+          },
+          {
+            "id": "s6",
+            "name": "样本 6",
+            "x": 5.2,
+            "y": 3.6,
+            "u": 5,
+            "v": 4.7,
+            "g": "A"
+          },
+          {
+            "id": "s7",
+            "name": "样本 7",
+            "x": 6.5,
+            "y": 5.8,
+            "u": 6.5,
+            "v": 6.3,
+            "g": "A"
+          },
+          {
+            "id": "s8",
+            "name": "样本 8",
+            "x": 7,
+            "y": 4.4,
+            "u": 7.5,
+            "v": 4.3,
+            "g": "A"
+          },
+          {
+            "id": "s9",
+            "name": "样本 9",
+            "x": 2.5,
+            "y": 6.8,
+            "u": 2.1,
+            "v": 5.9,
+            "g": "B"
+          },
+          {
+            "id": "s10",
+            "name": "样本 10",
+            "x": 3.2,
+            "y": 7.5,
+            "u": 3.8,
+            "v": 7.3,
+            "g": "B"
+          },
+          {
+            "id": "s11",
+            "name": "样本 11",
+            "x": 5.3,
+            "y": 6.4,
+            "u": 6.2,
+            "v": 7,
+            "g": "B"
+          },
+          {
+            "id": "s12",
+            "name": "样本 12",
+            "x": 4,
+            "y": 8.8,
+            "u": 3.4,
+            "v": 9.2,
+            "g": "B"
+          },
+          {
+            "id": "s13",
+            "name": "样本 13",
+            "x": 5.1,
+            "y": 9.6,
+            "u": 5.2,
+            "v": 8.7,
+            "g": "B"
+          },
+          {
+            "id": "s14",
+            "name": "样本 14",
+            "x": 6.2,
+            "y": 8,
+            "u": 6.5,
+            "v": 7.6,
+            "g": "B"
+          },
+          {
+            "id": "s15",
+            "name": "样本 15",
+            "x": 7.9,
+            "y": 9.9,
+            "u": 7.9,
+            "v": 10.4,
+            "g": "B"
+          },
+          {
+            "id": "s16",
+            "name": "样本 16",
+            "x": 9,
+            "y": 10.8,
+            "u": 9.5,
+            "v": 10.7,
+            "g": "B"
+          },
+          {
+            "id": "s17",
+            "name": "样本 17",
+            "x": 5.1,
+            "y": 1.3,
+            "u": 4.7,
+            "v": 0.4,
+            "g": "C"
+          },
+          {
+            "id": "s18",
+            "name": "样本 18",
+            "x": 8,
+            "y": 4.9,
+            "u": 8.3,
+            "v": 4.8,
+            "g": "C"
+          },
+          {
+            "id": "s19",
+            "name": "样本 19",
+            "x": 8.6,
+            "y": 7,
+            "u": 9.5,
+            "v": 7.6,
+            "g": "C"
+          },
+          {
+            "id": "s20",
+            "name": "样本 20",
+            "x": 9.4,
+            "y": 5.8,
+            "u": 8.8,
+            "v": 6.2,
+            "g": "C"
+          },
+          {
+            "id": "s21",
+            "name": "样本 21",
+            "x": 9.8,
+            "y": 3.7,
+            "u": 9.9,
+            "v": 2.8,
+            "g": "C"
+          },
+          {
+            "id": "s22",
+            "name": "样本 22",
+            "x": 10.6,
+            "y": 8.1,
+            "u": 10.4,
+            "v": 9.2,
+            "g": "C"
+          },
+          {
+            "id": "s23",
+            "name": "样本 23",
+            "x": 11.2,
+            "y": 6.2,
+            "u": 11.2,
+            "v": 6.7,
+            "g": "C"
+          },
+          {
+            "id": "s24",
+            "name": "样本 24",
+            "x": 7.4,
+            "y": 7.1,
+            "u": 7.9,
+            "v": 7,
+            "g": "C"
+          }
+        ],
+        "counts": [
+          {
+            "id": "A",
+            "name": "A 组",
+            "y": 2.5,
+            "y0": 2.25,
+            "y1": 2.75,
+            "n": 8
+          },
+          {
+            "id": "B",
+            "name": "B 组",
+            "y": 1.5,
+            "y0": 1.25,
+            "y1": 1.75,
+            "n": 8
+          },
+          {
+            "id": "C",
+            "name": "C 组",
+            "y": 0.5,
+            "y0": 0.25,
+            "y1": 0.75,
+            "n": 8
+          }
+        ]
+      },
+      "axes": [
+        {
+          "id": "other",
+          "name": "右区 X",
+          "title": "复测值 X",
+          "side": "bottom",
+          "range": [
+            0,
+            12,
+            3
+          ],
+          "style": {
+            "color": "#1B354F",
+            "gridColor": "#DAE4ED",
+            "tick": 5,
+            "gap": 8,
+            "size": 14,
+            "thick": 1.25,
+            "gridWidth": 1,
+            "grid": false,
+            "titleGap": 54,
+            "syncAxis": "x",
+            "band": "two",
+            "unit": "u",
+            "hide": false
+          }
+        },
+        {
+          "id": "second",
+          "name": "右区 Y",
+          "title": "",
+          "side": "left",
+          "range": [
+            0,
+            12,
+            3
+          ],
+          "style": {
+            "color": "#1B354F",
+            "gridColor": "#DAE4ED",
+            "tick": 5,
+            "gap": 8,
+            "size": 14,
+            "thick": 1.25,
+            "gridWidth": 1,
+            "grid": false,
+            "titleGap": 54,
+            "syncAxis": "x",
+            "syncCross": true,
+            "across": "two",
+            "unit": "u",
+            "hide": false
+          }
+        },
+        {
+          "id": "num",
+          "name": "计数轴",
+          "title": "每组记录数",
+          "side": "bottom",
+          "range": [
+            0,
+            9,
+            2
+          ],
+          "style": {
+            "color": "#1B354F",
+            "gridColor": "#DAE4ED",
+            "tick": 5,
+            "gap": 8,
+            "size": 14,
+            "thick": 1.25,
+            "gridWidth": 1,
+            "grid": false,
+            "titleGap": 54,
+            "band": "bars"
+          }
+        },
+        {
+          "id": "pos",
+          "name": "组位置",
+          "title": "",
+          "side": "left",
+          "range": [
+            0,
+            3,
+            1
+          ],
+          "style": {
+            "color": "#1B354F",
+            "gridColor": "#DAE4ED",
+            "tick": 5,
+            "gap": 8,
+            "size": 14,
+            "thick": 1.25,
+            "gridWidth": 1,
+            "grid": false,
+            "titleGap": 54,
+            "across": "bars",
+            "hide": true
+          }
+        }
+      ],
+      "bands": {
+        "x": [
+          {
+            "id": "one",
+            "name": "初测区",
+            "weight": 300
+          },
+          {
+            "id": "two",
+            "name": "复测区",
+            "weight": 300
+          },
+          {
+            "id": "bars",
+            "name": "计数区",
+            "weight": 188
+          }
+        ]
+      },
+      "aspectPairs": [
+        {
+          "x": "x",
+          "y": "y",
+          "mode": "units"
+        },
+        {
+          "x": "other",
+          "y": "second",
+          "mode": "units"
+        }
+      ],
+      "layers": [
+        {
+          "id": "a",
+          "name": "初测",
+          "mark": "point",
+          "data": "samples",
+          "encode": {
+            "x": "x",
+            "y": "y",
+            "name": "name",
+            "group": "g"
+          },
+          "style": {
+            "point": 6.5,
+            "thick": 1.3,
+            "stroke": "#FFFFFF",
+            "color": "#3767AF"
+          },
+          "clip": false
+        },
+        {
+          "id": "b",
+          "name": "复测",
+          "mark": "point",
+          "data": "samples",
+          "encode": {
+            "x": "u",
+            "y": "v",
+            "name": "name",
+            "group": "g"
+          },
+          "style": {
+            "point": 6.5,
+            "thick": 1.3,
+            "stroke": "#FFFFFF",
+            "color": "#3767AF"
+          },
+          "clip": false,
+          "xAxis": "other",
+          "yAxis": "second"
+        },
+        {
+          "id": "bars",
+          "name": "每组计数",
+          "mark": "rect",
+          "data": "counts",
+          "encode": {
+            "x": 0,
+            "x2": "n",
+            "y": "y0",
+            "y2": "y1",
+            "group": "id",
+            "name": "name"
+          },
+          "style": {
+            "sizeGuard": true,
+            "guardAxis": "width",
+            "opacity": 0.92,
+            "thick": 0
+          },
+          "clip": false,
+          "xAxis": "num",
+          "yAxis": "pos"
+        },
+        {
+          "id": "values",
+          "name": "计数标签",
+          "mark": "text",
+          "data": "counts",
+          "encode": {
+            "x": "n",
+            "y": "y",
+            "text": "n",
+            "name": "name"
+          },
+          "style": {
+            "size": 16,
+            "color": "#1B354F",
+            "bold": true,
+            "align": "start",
+            "dy": 5,
+            "avoid": false,
+            "leader": false,
+            "dx": 10
+          },
+          "clip": false,
+          "xAxis": "num",
+          "yAxis": "pos"
+        },
+        {
+          "id": "names",
+          "name": "组别",
+          "mark": "text",
+          "data": "counts",
+          "encode": {
+            "x": 0,
+            "y": "y",
+            "text": "id",
+            "name": "name"
+          },
+          "style": {
+            "size": 14,
+            "color": "#1B354F",
+            "bold": true,
+            "align": "end",
+            "dy": 5,
+            "avoid": false,
+            "leader": false,
+            "dx": -9
+          },
+          "clip": false,
+          "xAxis": "num",
+          "yAxis": "pos"
+        }
+      ],
+      "edits": {
+        "paper": {
+          "width": 1056,
+          "height": 612,
+          "ink": "#1B354F"
+        },
+        "title": {
+          "size": 27
+        },
+        "sub": {
+          "size": 15,
+          "color": "#617583",
+          "bindText": {
+            "text": "模拟数据    /    初测 {{R.boxa.count}} / {{R.boxa.total}}    ·    复测 {{R.boxb.count}} / {{R.boxb.total}}    /    右侧与图例    ·    {{A.counts.scope}} {{A.counts.count}} 条"
+          }
+        }
+      },
+      "groups": [
+        {
+          "id": "A",
+          "name": "A 组",
+          "color": "#3767AF"
+        },
+        {
+          "id": "B",
+          "name": "B 组",
+          "color": "#087E78"
+        },
+        {
+          "id": "C",
+          "name": "C 组",
+          "color": "#B75632"
+        }
+      ],
+      "regions": [
+        {
+          "id": "boxa",
+          "name": "初测框",
+          "layer": "a",
+          "shape": "rect",
+          "vertices": [
+            [
+              3.5,
+              3
+            ],
+            [
+              8.5,
+              8.5
+            ]
+          ],
+          "style": {
+            "display": "fraction",
+            "showLabel": false,
+            "highlight": "stroke",
+            "insideColor": "#1B354F",
+            "highlightWidth": 1.7,
+            "fillAlpha": 0.035,
+            "color": "#1B354F",
+            "dash": "6 4",
+            "labelSide": "top",
+            "excludeHidden": true,
+            "thick": 1.4,
+            "prefix": "初测  ",
+            "digits": 0
+          }
+        },
+        {
+          "id": "boxb",
+          "name": "复测框",
+          "layer": "b",
+          "shape": "rect",
+          "vertices": [
+            [
+              3.5,
+              3
+            ],
+            [
+              8.5,
+              8.5
+            ]
+          ],
+          "style": {
+            "display": "fraction",
+            "showLabel": false,
+            "highlight": "stroke",
+            "insideColor": "#1B354F",
+            "highlightWidth": 1.7,
+            "fillAlpha": 0.035,
+            "color": "#1B354F",
+            "dash": "6 4",
+            "labelSide": "top",
+            "excludeHidden": true,
+            "thick": 1.4,
+            "prefix": "复测  ",
+            "digits": 0
+          }
+        }
+      ],
+      "brushLinks": [
+        {
+          "members": [
+            "boxa",
+            "boxb"
+          ],
+          "edges": [
+            "xMin",
+            "xMax",
+            "yMin",
+            "yMax"
+          ]
+        }
+      ],
+      "aggregates": {
+        "counts": {
+          "source": "a",
+          "enabled": true,
+          "scope": "region",
+          "window": "boxa",
+          "match": "key",
+          "key": "g",
+          "targetKey": "id",
+          "out": "n"
+        }
+      },
+      "legendStats": {
+        "countLayer": "a",
+        "countFrom": "counts",
+        "countFormat": "ratio"
+      }
+    },
+    {
+      "type": "layers",
+      "name": "连边与分段路径",
+      "title": "节点移动和路径显隐",
+      "subtitle": "模拟数据 · 拖动左图节点，或隐藏右图的 Q 点。",
+      "source": "模拟数据。左区节点由三角网相连，默认等长移动。右区用四行表示两条跨界路径，每条都按同一标识合并显隐。隐藏 Q 应隐藏与它关联的全部片段。文字按 ID 跟随端点显隐。",
+      "synthetic": true,
+      "xRange": [
+        0,
+        12,
+        3
+      ],
+      "yRange": [
+        0,
+        12,
+        3
+      ],
+      "xTitle": "",
+      "yTitle": "",
+      "frame": {
+        "x": 106,
+        "y": 161,
+        "w": 844,
+        "h": 361,
+        "xGap": 120,
+        "expand": true
+      },
+      "axisStyle": {
+        "x": {
+          "color": "#1B354F",
+          "gridColor": "#DAE4ED",
+          "tick": 5,
+          "gap": 8,
+          "size": 14,
+          "thick": 1.25,
+          "gridWidth": 1,
+          "grid": false,
+          "titleGap": 54,
+          "band": "one",
+          "unit": "u",
+          "hide": true
+        },
+        "y": {
+          "color": "#1B354F",
+          "gridColor": "#DAE4ED",
+          "tick": 5,
+          "gap": 8,
+          "size": 14,
+          "thick": 1.25,
+          "gridWidth": 1,
+          "grid": false,
+          "titleGap": 54,
+          "across": "one",
+          "syncCross": true,
+          "syncAxis": "x",
+          "unit": "u",
+          "hide": true
+        }
+      },
+      "legend": "none",
+      "data": {
+        "nodes": [
+          {
+            "id": "n0",
+            "name": "节点 1",
+            "x": 2,
+            "y": 4,
+            "text": "1"
+          },
+          {
+            "id": "n1",
+            "name": "节点 2",
+            "x": 4.3,
+            "y": 8,
+            "text": "2"
+          },
+          {
+            "id": "n2",
+            "name": "节点 3",
+            "x": 6.6,
+            "y": 4,
+            "text": "3"
+          },
+          {
+            "id": "n3",
+            "name": "节点 4",
+            "x": 8.9,
+            "y": 8,
+            "text": "4"
+          },
+          {
+            "id": "n4",
+            "name": "节点 5",
+            "x": 11.2,
+            "y": 4,
+            "text": "5"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "name": "1 — 2",
+            "x": 2,
+            "y": 4,
+            "x2": 4.3,
+            "y2": 8,
+            "src": "n0",
+            "dst": "n1"
+          },
+          {
+            "id": "e1",
+            "name": "1 — 3",
+            "x": 2,
+            "y": 4,
+            "x2": 6.6,
+            "y2": 4,
+            "src": "n0",
+            "dst": "n2"
+          },
+          {
+            "id": "e2",
+            "name": "2 — 3",
+            "x": 4.3,
+            "y": 8,
+            "x2": 6.6,
+            "y2": 4,
+            "src": "n1",
+            "dst": "n2"
+          },
+          {
+            "id": "e3",
+            "name": "2 — 4",
+            "x": 4.3,
+            "y": 8,
+            "x2": 8.9,
+            "y2": 8,
+            "src": "n1",
+            "dst": "n3"
+          },
+          {
+            "id": "e4",
+            "name": "3 — 4",
+            "x": 6.6,
+            "y": 4,
+            "x2": 8.9,
+            "y2": 8,
+            "src": "n2",
+            "dst": "n3"
+          },
+          {
+            "id": "e5",
+            "name": "3 — 5",
+            "x": 6.6,
+            "y": 4,
+            "x2": 11.2,
+            "y2": 4,
+            "src": "n2",
+            "dst": "n4"
+          },
+          {
+            "id": "e6",
+            "name": "4 — 5",
+            "x": 8.9,
+            "y": 8,
+            "x2": 11.2,
+            "y2": 4,
+            "src": "n3",
+            "dst": "n4"
+          }
+        ],
+        "points": [
+          {
+            "id": "P",
+            "x": 9.8,
+            "y": 3
+          },
+          {
+            "id": "Q",
+            "x": 2,
+            "y": 6
+          },
+          {
+            "id": "R",
+            "x": 10.4,
+            "y": 9
+          }
+        ],
+        "parts": [
+          {
+            "id": "a",
+            "key": "PQ",
+            "coords": [
+              [
+                9.8,
+                3
+              ],
+              [
+                12,
+                4.5
+              ]
+            ],
+            "ids": [
+              "P",
+              ""
+            ]
+          },
+          {
+            "id": "b",
+            "key": "PQ",
+            "coords": [
+              [
+                0,
+                4.5
+              ],
+              [
+                2,
+                6
+              ]
+            ],
+            "ids": [
+              "",
+              "Q"
+            ]
+          },
+          {
+            "id": "c",
+            "key": "QR",
+            "coords": [
+              [
+                2,
+                6
+              ],
+              [
+                0,
+                7.5
+              ]
+            ],
+            "ids": [
+              "Q",
+              ""
+            ]
+          },
+          {
+            "id": "d",
+            "key": "QR",
+            "coords": [
+              [
+                12,
+                7.5
+              ],
+              [
+                10.4,
+                9
+              ]
+            ],
+            "ids": [
+              "",
+              "R"
+            ]
+          }
+        ],
+        "border": [
+          {
+            "id": "l",
+            "x": 0
+          },
+          {
+            "id": "r",
+            "x": 12
+          }
+        ],
+        "left": [
+          {
+            "id": "l",
+            "x": 6,
+            "y": 11.25,
+            "text": "左图    /    拖动节点，保留连边长度"
+          }
+        ],
+        "right": [
+          {
+            "id": "r",
+            "x": 6,
+            "y": 11.25,
+            "text": "右图    /    隐藏端点，检查跨界路径"
+          }
+        ]
+      },
+      "axes": [
+        {
+          "id": "other",
+          "name": "右区 X",
+          "title": "",
+          "side": "bottom",
+          "range": [
+            0,
+            12,
+            3
+          ],
+          "style": {
+            "color": "#1B354F",
+            "gridColor": "#DAE4ED",
+            "tick": 5,
+            "gap": 8,
+            "size": 14,
+            "thick": 1.25,
+            "gridWidth": 1,
+            "grid": false,
+            "titleGap": 54,
+            "syncAxis": "x",
+            "band": "two",
+            "unit": "u",
+            "hide": true
+          }
+        },
+        {
+          "id": "second",
+          "name": "右区 Y",
+          "title": "",
+          "side": "left",
+          "range": [
+            0,
+            12,
+            3
+          ],
+          "style": {
+            "color": "#1B354F",
+            "gridColor": "#DAE4ED",
+            "tick": 5,
+            "gap": 8,
+            "size": 14,
+            "thick": 1.25,
+            "gridWidth": 1,
+            "grid": false,
+            "titleGap": 54,
+            "syncAxis": "x",
+            "syncCross": true,
+            "across": "two",
+            "unit": "u",
+            "hide": true
+          }
+        }
+      ],
+      "bands": {
+        "x": [
+          {
+            "id": "one",
+            "name": "左区",
+            "weight": 300
+          },
+          {
+            "id": "two",
+            "name": "右区",
+            "weight": 300
+          }
+        ]
+      },
+      "aspectPairs": [
+        {
+          "x": "x",
+          "y": "y",
+          "mode": "units"
+        },
+        {
+          "x": "other",
+          "y": "second",
+          "mode": "units"
+        }
+      ],
+      "layers": [
+        {
+          "id": "wires",
+          "name": "节点连边",
+          "mark": "rule",
+          "data": "edges",
+          "encode": {
+            "x": "x",
+            "y": "y",
+            "x2": "x2",
+            "y2": "y2",
+            "name": "name"
+          },
+          "style": {
+            "thick": 3.3,
+            "color": "#6F8BA8",
+            "fromAnchor": "center",
+            "toAnchor": "center",
+            "edgeMode": "length"
+          },
+          "clip": false,
+          "layout": {
+            "nodes": "nodes",
+            "from": "src",
+            "to": "dst"
+          }
+        },
+        {
+          "id": "nodes",
+          "name": "可拖动节点",
+          "mark": "point",
+          "data": "nodes",
+          "encode": {
+            "x": "x",
+            "y": "y",
+            "name": "name"
+          },
+          "style": {
+            "point": 17.5,
+            "thick": 2.2,
+            "stroke": "#FFFFFF",
+            "color": "#3767AF"
+          },
+          "clip": false,
+          "layout": {
+            "node": true
+          }
+        },
+        {
+          "id": "ids",
+          "name": "节点编号",
+          "mark": "text",
+          "data": "nodes",
+          "encode": {
+            "x": "x",
+            "y": "y",
+            "name": "name",
+            "text": "text"
+          },
+          "style": {
+            "size": 15,
+            "color": "#FFFFFF",
+            "bold": true,
+            "align": "middle",
+            "dy": 5,
+            "avoid": false,
+            "leader": false,
+            "hitMode": "through"
+          },
+          "clip": false,
+          "layout": {
+            "nodes": "nodes",
+            "from": "id"
+          }
+        },
+        {
+          "id": "limit",
+          "name": "边界",
+          "mark": "rule",
+          "data": "border",
+          "encode": {
+            "x": "x",
+            "x2": "x",
+            "y": 2,
+            "y2": 10
+          },
+          "style": {
+            "color": "#8B9FAF",
+            "dash": "4 5",
+            "thick": 1.8
+          },
+          "clip": false,
+          "xAxis": "other",
+          "yAxis": "second"
+        },
+        {
+          "id": "paths",
+          "name": "跨界连接",
+          "mark": "path",
+          "data": "parts",
+          "encode": {
+            "points": "coords",
+            "vertexIds": "ids",
+            "name": "key"
+          },
+          "style": {
+            "vertexLayer": "ends",
+            "vertexHide": "whole",
+            "fragmentBy": "key",
+            "thick": 3.5,
+            "color": "#087E78"
+          },
+          "clip": false,
+          "xAxis": "other",
+          "yAxis": "second"
+        },
+        {
+          "id": "ends",
+          "name": "路径端点",
+          "mark": "point",
+          "data": "points",
+          "encode": {
+            "x": "x",
+            "y": "y",
+            "name": "id"
+          },
+          "style": {
+            "point": 9,
+            "thick": 1.3,
+            "stroke": "#FFFFFF",
+            "color": "#087E78"
+          },
+          "clip": false,
+          "xAxis": "other",
+          "yAxis": "second"
+        },
+        {
+          "id": "tags",
+          "name": "端点名称",
+          "mark": "text",
+          "data": "points",
+          "encode": {
+            "x": "x",
+            "y": "y",
+            "name": "id",
+            "text": "id"
+          },
+          "style": {
+            "size": 16,
+            "color": "#1B354F",
+            "bold": true,
+            "align": "middle",
+            "dy": -18,
+            "avoid": false,
+            "leader": false,
+            "dx": 16
+          },
+          "clip": false,
+          "xAxis": "other",
+          "yAxis": "second",
+          "ownership": {
+            "layer": "ends",
+            "key": "id",
+            "match": "id"
+          }
+        },
+        {
+          "id": "left",
+          "name": "左区说明",
+          "mark": "text",
+          "data": "left",
+          "encode": {
+            "x": "x",
+            "y": "y",
+            "text": "text"
+          },
+          "style": {
+            "size": 16,
+            "color": "#1B354F",
+            "bold": true,
+            "align": "middle",
+            "dy": 5,
+            "avoid": false,
+            "leader": false
+          },
+          "clip": false
+        },
+        {
+          "id": "right",
+          "name": "右区说明",
+          "mark": "text",
+          "data": "right",
+          "encode": {
+            "x": "x",
+            "y": "y",
+            "text": "text"
+          },
+          "style": {
+            "size": 16,
+            "color": "#1B354F",
+            "bold": true,
+            "align": "middle",
+            "dy": 5,
+            "avoid": false,
+            "leader": false
+          },
+          "clip": false,
+          "xAxis": "other",
+          "yAxis": "second"
+        }
+      ],
+      "edits": {
+        "paper": {
+          "width": 1056,
+          "height": 612,
+          "ink": "#1B354F"
+        },
+        "title": {
+          "size": 27
+        },
+        "sub": {
+          "size": 15,
+          "color": "#617583",
+          "bindText": {
+            "text": "模拟数据    /    左图 {{L.wires.visible}} 条连边    /    右图 {{L.ends.visible}} 个端点、{{L.paths.visible}} 个可见片段    ·    试试隐藏 Q，再撤销"
+          }
+        }
+      }
+    }
+  ]
+}

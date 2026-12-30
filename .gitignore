@@ -1,0 +1,34 @@
+# The development workspace also contains private project files.
+# Opt in only the files distributed with Figure Studio.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/README.en.md
+!/INSTALL.md
+!/install.py
+!/editable-figure/
+!/docs/
+!/examples/
+!/tests/
+
+/docs/*
+!/docs/images/
+/docs/images/*
+!/docs/images/*.png
+!/docs/images/*.svg
+/examples/*
+!/examples/response.json
+/tests/*
+!/tests/test_install.py
+
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.key
+*.pem
+*.zip
+*.log

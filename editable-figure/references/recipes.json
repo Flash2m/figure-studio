@@ -1,0 +1,97 @@
+{
+  "version":1,
+  "name":"图层组合练习",
+  "figures":[
+    {
+      "name":"双轴与选区","type":"layers","title":"One time axis, two scales",
+      "subtitle":"Simulated values   ·   Move the window to recount observations",
+      "source":"模拟数据。蓝点读左轴，橙线读右轴。选区统计以全部 8 个蓝点为分母。","synthetic":true,
+      "xTitle":"Time","yTitle":"Signal","xRange":[0,10,2],"yRange":[0,8,2],
+      "frame":{"x":102,"y":146,"w":672,"h":326,"expand":true},
+      "axisStyle":{"y":{"color":"#25498C","gridColor":"#E4E9F2"}},
+      "axes":[{"id":"rate","side":"right","name":"右侧比例","title":"Rate (%)","range":[0,100,20],
+               "style":{"color":"#AB542D","size":16,"titleGap":62}}],
+      "data":{
+        "readings":[
+          {"id":"p1","t":1,"signal":2.5},{"id":"p2","t":2,"signal":4.2},
+          {"id":"p3","t":3,"signal":3.8},{"id":"p4","t":4,"signal":6},
+          {"id":"p5","t":5,"signal":4.9},{"id":"p6","t":6,"signal":6.8},
+          {"id":"p7","t":8,"signal":4.2},{"id":"p8","t":9,"signal":3}
+        ],
+        "ratios":[{"id":"r1","samples":[[1,7],[2,15],[3,20],[4,28],[5,44],[6,52],[8,80],[9,83]]}]
+      },
+      "layers":[
+        {"id":"profile","name":"比例","mark":"path","data":"ratios","yAxis":"rate",
+         "encode":{"points":"samples"},"style":{"color":"#C86A38","thick":2.8}},
+        {"id":"observed","name":"观测","mark":"point","data":"readings",
+         "encode":{"x":"t","y":"signal"},"style":{"point":7,"color":"#3866AD"}}
+      ],
+      "regions":[{"id":"window","name":"统计窗口","layer":"observed","shape":"rect","vertices":[[2.4,3.2],[5.5,6.6]],
+                  "style":{"color":"#04786E","highlight":"fill","insideColor":"#04786E","prefix":"Selected   ","digits":1}}]
+    },
+    {
+      "name":"节点与连接","type":"layers","title":"Linked elements",
+      "subtitle":"Simulated network   ·   Move a box or change its size",
+      "source":"模拟数据。连线宽度随权重变化，箭头落在目标边缘，名称跟随节点。","synthetic":true,
+      "xRange":[0,100,20],"yRange":[0,50,10],"frame":{"x":55,"y":120,"w":680,"h":365},
+      "axisStyle":{"x":{"hide":true},"y":{"hide":true,"grid":false}},
+      "legend":"none","groups":[
+        {"id":"a","name":"Start","color":"#365B99"},{"id":"b","name":"Step","color":"#196F76"},
+        {"id":"c","name":"End","color":"#824665"}
+      ],
+      "data":{
+        "steps":[
+          {"id":"s1","label":"Input","g":"a","left":4,"right":25,"lo":20,"hi":30,"x":14.5,"y":25},
+          {"id":"s2","label":"First","g":"b","left":39,"right":60,"lo":33,"hi":43,"x":49.5,"y":38},
+          {"id":"s3","label":"Second","g":"b","left":39,"right":60,"lo":7,"hi":17,"x":49.5,"y":12},
+          {"id":"s4","label":"Output","g":"c","left":74,"right":95,"lo":20,"hi":30,"x":84.5,"y":25}
+        ],
+        "edges":[
+          {"id":"ab","src":"s1","end":"s2","w":8,"u":14.5,"v":25,"s":49.5,"t":38},
+          {"id":"ac","src":"s1","end":"s3","w":4,"u":14.5,"v":25,"s":49.5,"t":12},
+          {"id":"bd","src":"s2","end":"s4","w":6,"u":49.5,"v":38,"s":84.5,"t":25},
+          {"id":"cd","src":"s3","end":"s4","w":2,"u":49.5,"v":12,"s":84.5,"t":25}
+        ]
+      },
+      "layers":[
+        {"id":"links","name":"流向","mark":"rule","data":"edges","clip":false,
+         "layout":{"nodes":"blocks","from":"src","to":"end"},
+         "encode":{"x":"u","y":"v","x2":"s","y2":"t","thick":{"field":"w","domain":[2,8],"range":[1.5,5],"title":"Weight"}},
+         "style":{"fromAnchor":"edge","toAnchor":"edge","toGap":3,"endMark":"triangle","route":"straight",
+                  "head":11,"headUnits":"px","color":"#66809B"}},
+        {"id":"blocks","name":"步骤","mark":"rect","data":"steps","layout":{"node":true},"clip":false,
+         "encode":{"x":"left","x2":"right","y":"lo","y2":"hi","name":"label","group":"g","bundle":"id"},
+         "style":{"r":10}},
+        {"id":"names","name":"名称","mark":"text","data":"steps","layout":{"nodes":"blocks","from":"id"},
+         "encode":{"x":"x","y":"y","text":"label","name":"label","bundle":"id"},
+         "style":{"fromAnchor":"center","color":"#FFFFFF","size":20,"bold":true,"dy":6,"avoid":false}}
+      ]
+    },
+    {
+      "name":"扇区与文字","type":"layers","title":"Cyclic intervals",
+      "subtitle":"Simulated values   ·   Six intervals in one 24-hour cycle",
+      "source":"模拟数据。每段四个单位，半径和颜色仅供演示。","synthetic":true,
+      "xRange":[-1.35,1.35,0.5],"yRange":[-1.35,1.35,0.5],
+      "frame":{"x":219,"y":104,"w":454,"h":454,"lockAspect":true,"expand":true},
+      "axisStyle":{"x":{"hide":true},"y":{"hide":true,"grid":false}},
+      "spaces":[{"id":"day","kind":"polar","name":"周期","period":24,"radius":1,"style":{"rotation":90,"mirror":true}}],
+      "data":{"hours":[
+        {"id":"h0","start":0,"end":4,"time":2,"r":0.6,"v":1,"name":"00–04"},
+        {"id":"h1","start":4,"end":8,"time":6,"r":0.73,"v":2,"name":"04–08"},
+        {"id":"h2","start":8,"end":12,"time":10,"r":1.0,"v":4,"name":"08–12"},
+        {"id":"h3","start":12,"end":16,"time":14,"r":0.86,"v":3,"name":"12–16"},
+        {"id":"h4","start":16,"end":20,"time":18,"r":0.73,"v":2,"name":"16–20"},
+        {"id":"h5","start":20,"end":24,"time":22,"r":0.6,"v":1,"name":"20–24"}
+      ]},
+      "layers":[
+        {"id":"arc","name":"时段","mark":"rect","data":"hours","space":"day","clip":false,
+         "encode":{"x":"start","x2":"end","y":0.26,"y2":"r","name":"name","bundle":"id",
+                   "color":{"field":"v","domain":[1,4],"range":["#ACDCD8","#19498C"],"guide":false}},
+         "style":{"span":96}},
+        {"id":"label","name":"时段文字","mark":"text","data":"hours","space":"day",
+         "encode":{"x":"time","y":1.13,"text":"name","name":"name","bundle":"id"},
+         "style":{"orient":"tangent","upright":true,"size":16,"bold":true,"avoid":false}}
+      ]
+    }
+  ]
+}
