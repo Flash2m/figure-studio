@@ -165,7 +165,9 @@ def build(doc):
     def load(name):return (ASSETS/name).read_text(encoding="utf-8")
     data=json.dumps(doc,ensure_ascii=False,allow_nan=False,separators=(",",":")).replace("<",r"\u003c")
     icon="data:image/svg+xml;base64,"+base64.b64encode(load("plotbeak.svg").encode()).decode("ascii")
-    return (load("shell.html").replace("/*STYLE*/",load("studio.css"))
+    license_text=(ASSETS.parent/"LICENSE").read_text(encoding="utf-8").strip()
+    return (load("shell.html").replace("<!--PLOTBEAK_LICENSE-->",f"<!-- PlotBeak\n{license_text}\n-->")
+            .replace("/*STYLE*/",load("studio.css"))
             .replace("/*CODE*/","\n".join(load(file) for file in RUNTIME))
             .replace("__PLOTBEAK_ICON__",icon).replace("<!--DOCUMENT-->",data,1))
 def main():

@@ -65,6 +65,9 @@ class Installation(unittest.TestCase):
         self.command(*cli)
         build = self.home / ".agents/skills" / SKILL / "scripts/build.py"
         html = (self.work / "demo.html").read_text(encoding="utf-8")
+        license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+        self.assertEqual((build.parents[1] / "LICENSE").read_text(encoding="utf-8"), license_text)
+        self.assertIn(license_text, html)
         self.assertIn("<title>PlotBeak", html)
         self.assertIn("data:image/svg+xml;base64,", html)
         self.assertNotIn("__PLOTBEAK_ICON__", html)

@@ -1,14 +1,14 @@
 # <img src="editable-figure/assets/plotbeak.svg" width="34" alt=""> PlotBeak
 
-[简体中文](README.md) · [Installation for AI agents](INSTALL.md) · [Downloads](https://github.com/Flash2m/figure-studio/releases/latest)
+[简体中文](README.md) · [MIT license](LICENSE) · [Installation for AI agents](INSTALL.md) · [Downloads](https://github.com/Flash2m/plotbeak/releases/latest)
 
 **AI draws. You refine.** PlotBeak packages a scientific figure, its plotting data and an offline editor in a single HTML file. Select an axis, point or label to edit it. Save a new editable copy or export SVG and PNG. The editor interface and detailed reference guides are in Chinese.
 
-[Try five figures](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-demo.html) · [Get the full gallery](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-gallery.zip) · [Download the skill](https://github.com/Flash2m/figure-studio/releases/latest/download/editable-figure.zip)
+[Try five figures](https://github.com/Flash2m/plotbeak/releases/latest/download/figure-studio-demo.html) · [Get the full gallery](https://github.com/Flash2m/plotbeak/releases/latest/download/figure-studio-gallery.zip) · [Download the skill](https://github.com/Flash2m/plotbeak/releases/latest/download/editable-figure.zip)
 
-<!-- figure-studio-release -->
-> **[v0.3.1](https://github.com/Flash2m/figure-studio/releases/tag/v0.3.1) · What's new**　Figure Studio is now PlotBeak. Use the same editable-figure skill with your existing HTML projects and style files.
-<!-- /figure-studio-release -->
+<!-- plotbeak-release -->
+> **[v0.3.2](https://github.com/Flash2m/plotbeak/releases/tag/v0.3.2) · What's new**　The repository has moved to Flash2m/plotbeak. PlotBeak now uses the MIT License, included in the skill, gallery and newly generated editable HTML files.
+<!-- /plotbeak-release -->
 
 ![The offline PlotBeak editor showing 6,400 synthetic points, figure thumbnails, layers and axis controls](docs/images/studio.png)
 
@@ -17,7 +17,7 @@
 Copy this into an agent with access to your terminal, files and the repository.
 
 ```text
-Install PlotBeak from https://github.com/Flash2m/figure-studio.
+Install PlotBeak from https://github.com/Flash2m/plotbeak.
 Read README.md and INSTALL.md. Identify your host and use its user-level installation.
 Install only editable-figure. Reuse a matching copy and preserve local changes.
 Build a new five-figure demo with the installed skill. Report the paths and how to invoke it.
@@ -27,11 +27,13 @@ Then ask the agent to use `editable-figure` to turn a data table into an editabl
 
 ## Install from source
 
+For an existing clone of the former repository, run `git remote set-url origin https://github.com/Flash2m/plotbeak.git` in that clone.
+
 Building requires Python 3.10+ and its standard library. To use an existing HTML file, download it and open it locally in a modern browser. For the complete gallery, extract the ZIP and open `开始试用.html`. It contains 81 synthetic examples with 35 additional edited variants.
 
 ```sh
-git clone https://github.com/Flash2m/figure-studio.git
-cd figure-studio
+git clone https://github.com/Flash2m/plotbeak.git
+cd plotbeak
 python install.py codex --demo first-figure.html
 ```
 
@@ -49,7 +51,7 @@ Replace `codex` with the argument for your host. Use `python3` or `py -3` if nee
 | OpenClaw | `python install.py openclaw` | `~/.openclaw/skills/` |
 | Pi | `python install.py pi` | `~/.agents/skills/` |
 
-For a manual install, extract [the skill ZIP](https://github.com/Flash2m/figure-studio/releases/latest/download/editable-figure.zip) and copy the entire `editable-figure/` folder into the directory above. Verify that `editable-figure/SKILL.md` exists. Start a new session and ask for `editable-figure`. See [workspace paths and official references](README.md#按工具安装) and [updates and removal](INSTALL.md#maintenance).
+For a manual install, extract [the skill ZIP](https://github.com/Flash2m/plotbeak/releases/latest/download/editable-figure.zip) and copy the entire `editable-figure/` folder into the directory above. Verify that `editable-figure/SKILL.md` exists. Start a new session and ask for `editable-figure`. See [workspace paths and official references](README.md#按工具安装) and [updates and removal](INSTALL.md#maintenance).
 
 ## Build without installing
 
@@ -93,3 +95,9 @@ Standard plots now allow automatic page growth by default, accounting for headin
 | ![Violin plot](docs/images/violin.svg) | ![Circular plot](docs/images/circos.svg) | ![Heatmap](docs/images/expression.svg) |
 
 The examples use simulated data. External analyses and handwritten statistics need independent verification. An editable HTML file can retain hidden data. Check what it contains before sharing. Screenshots, arbitrary SVGs and PDFs cannot restore the original project.
+
+## License
+
+PlotBeak uses the [MIT License](LICENSE). You may use it commercially, modify it and redistribute it. Keep the copyright and permission notices in copies or substantial portions of the software. The skill, gallery and newly generated editable HTML files include these notices.
+
+Your data and original figures do not have to use the MIT License. SVG and PNG exports have no watermark. Acknowledging PlotBeak in publications is welcome and optional.

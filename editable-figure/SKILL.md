@@ -1,5 +1,6 @@
 ---
 name: editable-figure
+license: MIT
 description: 用 PlotBeak（啄图）生成或续改能离线调色、改轴、移动元素并保存的科研图、定量图表和矢量示意图。支持按图层组合新图种。
 ---
 

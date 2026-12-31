@@ -6,10 +6,10 @@
 
 ## Scope
 
-Use this procedure when the user requests an installation. For a trial, use [the offline demo](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-demo.html) or build directly from the checkout. Reading this document alone does not authorize installation, credentials, publishing, or changes to an existing project.
+Use this procedure when the user requests an installation. For a trial, use [the offline demo](https://github.com/Flash2m/plotbeak/releases/latest/download/figure-studio-demo.html) or build directly from the checkout. Reading this document alone does not authorize installation, credentials, publishing, or changes to an existing project.
 
-- Repository — `https://github.com/Flash2m/figure-studio.git`
-- Skill — `editable-figure/`, with `SKILL.md` at its root
+- Repository — `https://github.com/Flash2m/plotbeak.git`
+- Skill — `editable-figure/`, with `SKILL.md` and the [MIT License](editable-figure/LICENSE) at its root
 - Runtime — Python 3.10+ standard library to build, a modern browser with JavaScript to edit
 - Placement — in the environment where the agent runs. A cloud checkout cannot install into the user's desktop.
 
@@ -18,12 +18,12 @@ Use this procedure when the user requests an installation. For a trial, use [the
 Use the user's existing clone if available. Otherwise clone into a new directory. When the user supplies a specific release, check out that version. Do not embed credentials in the URL. If GitHub is unavailable, use a local source archive when provided.
 
 ```sh
-git clone --depth 1 https://github.com/Flash2m/figure-studio.git
-cd figure-studio
+git clone --depth 1 https://github.com/Flash2m/plotbeak.git
+cd plotbeak
 python --version
 ```
 
-Use `python3` on macOS/Linux or `py -3` on Windows if appropriate. Inspect [install.py](install.py) and the [skill](editable-figure/SKILL.md). The local installer reads the bundled files and does not fetch packages. The standalone skill ZIP contains only `editable-figure/`. If using that ZIP, copy the entire folder to the [appropriate skills directory](README.md#按工具安装) after checking for an existing copy.
+Use `python3` on macOS/Linux or `py -3` on Windows if appropriate. Inspect [install.py](install.py) and the [skill](editable-figure/SKILL.md). The local installer reads the bundled files and does not fetch packages. The standalone skill ZIP contains only `editable-figure/`. If using that ZIP, copy the entire folder, including `LICENSE`, to the [appropriate skills directory](README.md#按工具安装) after checking for an existing copy.
 
 ## 2. Select one destination
 

@@ -218,6 +218,8 @@ class FrameLayout(unittest.TestCase):
                 event.value.save_as(path)
                 return path
             saved = download("save","edited.html")
+            license_text = (SKILL / "LICENSE").read_text(encoding="utf-8")
+            self.assertIn(license_text, saved.read_text(encoding="utf-8"))
             result = read(saved)["figures"][0]
             self.assertEqual(result["data"], self.figure["data"])
             self.assertEqual(result["layers"], self.figure["layers"])
@@ -226,6 +228,7 @@ class FrameLayout(unittest.TestCase):
             self.assertEqual(geometry(-18), adjusted)
             find('header [data-action="export"]').click()
             svg = ElementTree.parse(download("svg", "trial.svg"))
+            self.assertNotIn("MIT License", "".join(svg.getroot().itertext()))
             self.assertTrue(any(float(s.get("y1")) == adjusted[2] and float(s.get("x1")) == adjusted[0]
                                 for s in svg.iterfind(".//{*}line")))
             self.legacy()

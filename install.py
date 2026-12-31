@@ -44,7 +44,7 @@ def destination(agent, project):
 
 
 def skill_files():
-    files = [Path("SKILL.md")]
+    files = [Path("SKILL.md"), Path("LICENSE")]
     for folder, extensions in (
         ("agents", {".yaml"}),
         ("assets", {".js", ".css", ".html", ".svg"}),

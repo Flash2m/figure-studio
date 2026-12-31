@@ -1,14 +1,14 @@
 # <img src="editable-figure/assets/plotbeak.svg" width="34" alt=""> PlotBeak · 啄图
 
-[English](README.en.md) · [给 AI 的安装说明](INSTALL.md) · [下载与更新](https://github.com/Flash2m/figure-studio/releases/latest) · [编辑手册](editable-figure/references/editing.md)
+[English](README.en.md) · [MIT 许可证](LICENSE) · [给 AI 的安装说明](INSTALL.md) · [下载与更新](https://github.com/Flash2m/plotbeak/releases/latest) · [编辑手册](editable-figure/references/editing.md)
 
 **AI 出图，你来点睛。** PlotBeak 把科研图表、绘图数据和离线编辑器装进一份 HTML。双击打开，直接点选坐标轴、图例、数据点或文字，改完另存一份，下一次还能接着调。
 
-[**下载五图示例**](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-demo.html) · [**下载离线图鉴**](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-gallery.zip) · [**只下载技能**](https://github.com/Flash2m/figure-studio/releases/latest/download/editable-figure.zip)
+[**下载五图示例**](https://github.com/Flash2m/plotbeak/releases/latest/download/figure-studio-demo.html) · [**下载离线图鉴**](https://github.com/Flash2m/plotbeak/releases/latest/download/figure-studio-gallery.zip) · [**只下载技能**](https://github.com/Flash2m/plotbeak/releases/latest/download/editable-figure.zip)
 
-<!-- figure-studio-release -->
-> **[v0.3.1](https://github.com/Flash2m/figure-studio/releases/tag/v0.3.1) · 本版更新**　Figure Studio 更名为 PlotBeak（啄图）。继续使用 editable-figure 即可，旧版图集和样式文件仍可用。
-<!-- /figure-studio-release -->
+<!-- plotbeak-release -->
+> **[v0.3.2](https://github.com/Flash2m/plotbeak/releases/tag/v0.3.2) · 本版更新**　仓库已迁至 Flash2m/plotbeak，软件采用 MIT 许可证。技能包、图鉴和新生成的可编辑 HTML 均附带许可声明。
+<!-- /plotbeak-release -->
 
 ![PlotBeak 实际编辑界面。左侧是图集和图层，中间是 6,400 个模拟点，右侧可直接调整坐标轴。](docs/images/studio.png)
 
@@ -17,7 +17,7 @@
 把下面这段发给能访问本机文件和终端的 AI。
 
 ```text
-请从 https://github.com/Flash2m/figure-studio 安装 PlotBeak。
+请从 https://github.com/Flash2m/plotbeak 安装 PlotBeak。
 阅读 README.md 和 INSTALL.md，识别你当前运行的工具，使用对应的用户级安装方式。
 只安装 editable-figure，不覆盖已有修改。如果已安装相同版本，直接复用。
 用安装后的 scripts/build.py 生成一份新的五图演示 HTML，告诉我保存位置、技能目录和调用方法。
@@ -30,17 +30,19 @@
 
 ## 先试用，再决定是否安装
 
-- **只想打开看看**　下载[五图示例](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-demo.html)，双击打开。点选第三张图上的分组标签，换个颜色，按 Ctrl+S 下载副本，重新打开看效果。编辑已生成的 HTML 不需要 Python 或 AI。
-- **想看更多图种**　完整解压[离线图鉴](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-gallery.zip)，从 `开始试用.html` 进入。包含 81 份模拟配置，其中 35 份另有手动调整后的版本。
+- **只想打开看看**　下载[五图示例](https://github.com/Flash2m/plotbeak/releases/latest/download/figure-studio-demo.html)，双击打开。点选第三张图上的分组标签，换个颜色，按 Ctrl+S 下载副本，重新打开看效果。编辑已生成的 HTML 不需要 Python 或 AI。
+- **想看更多图种**　完整解压[离线图鉴](https://github.com/Flash2m/plotbeak/releases/latest/download/figure-studio-gallery.zip)，从 `开始试用.html` 进入。包含 81 份模拟配置，其中 35 份另有手动调整后的版本。
 - **想直接用自己的数据**　安装技能，或使用下面的[命令行构建](#命令行构建)。生成新图需要 Python 3.10 或更高版本，仅用标准库。
 
 ## 按工具安装
 
+如果你之前克隆过旧仓库，可在该副本中运行 `git remote set-url origin https://github.com/Flash2m/plotbeak.git` 更新地址。
+
 在终端获取源码，或用 GitHub 页面的 **Code → Download ZIP** 下载并解压，进入含 `install.py` 的目录。
 
 ```sh
-git clone https://github.com/Flash2m/figure-studio.git
-cd figure-studio
+git clone https://github.com/Flash2m/plotbeak.git
+cd plotbeak
 ```
 
 **只运行与你的工具对应的那一行。** 下表按当前用户安装。macOS 和 Linux 可把 `python` 换成 `python3`，Windows 也可以使用 `py -3`。工具名称链接至各自的技能说明。
@@ -73,7 +75,7 @@ python install.py claude-code --project "../my-research"
 
 ### 手动复制
 
-下载并解压 [editable-figure.zip](https://github.com/Flash2m/figure-studio/releases/latest/download/editable-figure.zip)。把整个 `editable-figure` 文件夹复制到表中所选目录。以 Claude Code 为例，最终应当看到 `~/.claude/skills/editable-figure/SKILL.md`，旁边有 `assets/`、`scripts/`、`references/` 和 `agents/`。
+下载并解压 [editable-figure.zip](https://github.com/Flash2m/plotbeak/releases/latest/download/editable-figure.zip)。把整个 `editable-figure` 文件夹复制到表中所选目录。以 Claude Code 为例，最终应当看到 `~/.claude/skills/editable-figure/SKILL.md`，旁边有 `assets/`、`scripts/`、`references/` 和 `agents/`。
 
 ### 已有 Node.js 和 npx
 
@@ -89,7 +91,7 @@ npx skills add ./editable-figure --skill editable-figure -a claude-code -g
 可使用 [Gemini CLI 的子目录安装](https://geminicli.com/docs/cli/skills/)直接指定仓库中的技能。
 
 ```sh
-gemini skills install https://github.com/Flash2m/figure-studio.git --path editable-figure --scope user
+gemini skills install https://github.com/Flash2m/plotbeak.git --path editable-figure --scope user
 ```
 
 </details>
@@ -152,3 +154,9 @@ python -B editable-figure/scripts/build.py --input saved.html --check-layout
 | 让颜色、标注和统计随数据变化 | [映射与计算](editable-figure/references/composition.md) · [多视图联动](editable-figure/references/linked-views.md) |
 
 **分享前检查数据。** 可编辑 HTML 内嵌绘图记录，隐藏元素仍可能保留原值。交给外部 AI 前请先确认数据可共享。模拟图只展示画法，外部分析、手写统计量和显著性标记需要单独复核。任意截图或 PDF 无法还原为原始工程。
+
+## 许可证
+
+PlotBeak 采用 [MIT 许可证](LICENSE)，允许商业使用、修改和再分发。分发软件副本或其实质性部分时，请保留版权和许可声明。技能包、图鉴和新生成的可编辑 HTML 均已包含声明。
+
+你的数据和原创图表无需随软件采用 MIT 许可证。导出的 SVG 和 PNG 不添加水印。论文中欢迎注明使用了 PlotBeak，引用自愿。
