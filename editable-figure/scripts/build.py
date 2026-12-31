@@ -27,7 +27,7 @@ def check_controls(edits):
     # Only object controls. Data fields and text supplied by the user may have similar names.
     for key,v in edits.items():
         if not isinstance(v,dict):continue
-        for opt in ("ownerFree","expandLabels"):
+        for opt in ("ownerFree","expandLabels","avoidNotes","spreadLabels"):
             if opt in v: need(type(v[opt]) is bool,"Expected a boolean "+opt)
         if "motionBasis" in v:
             s=v["motionBasis"]
@@ -194,7 +194,7 @@ def main():
                  for i, f in enumerate(d["figures"], a.only or 1) for issue in placement_warnings(f)]
         if notes:
             print("排版提示（仅供复核，不修改工程）", *notes,
-                  "区外排版可用 frame + offset。保留有意的数值位置，另在浏览器试调轴长和间距。",
+                  "区外排版可用 frame + offset，或在「绘图区 → 轴外排版」按方向固定。真实数据请保留轴坐标。",
                   sep="\n", file=sys.stderr)
         if a.check_layout:
             print(f"通用图层静态检查 · {len(notes)} 层需复核。未检查实际重叠和动态轴范围。")

@@ -7,7 +7,7 @@
 [Try five figures](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-demo.html) · [Get the full gallery](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-gallery.zip) · [Download the skill](https://github.com/Flash2m/figure-studio/releases/latest/download/editable-figure.zip)
 
 <!-- figure-studio-release -->
-> **[v0.2.0](https://github.com/Flash2m/figure-studio/releases/tag/v0.2.0) · What's new**　Keep header rules, legend markers and row labels a fixed distance from the plot when resizing. The builder and layout review flag out-of-range constants that may drift.
+> **[v0.3.0](https://github.com/Flash2m/figure-studio/releases/tag/v0.3.0) · What's new**　Keep headings, footnotes, legend markers and side panels aligned as axes resize. Automatic page growth makes room for headings, tick labels and numeric guides.
 <!-- /figure-studio-release -->
 
 ![The offline editor showing 6,400 synthetic points, figure thumbnails, layers and axis controls](docs/images/studio.png)
@@ -76,7 +76,13 @@ python -B editable-figure/scripts/build.py --input editable-figure/references/fr
 python -B editable-figure/scripts/build.py --input saved.html --check-layout
 ```
 
-The builder flags constant positions outside numeric ranges and possible clipping. The second command checks an existing file without writing it. Use **版面检查** in the editor to locate out-of-range constants at the current axis limits. Warnings leave intentional placements intact. Older HTML files keep their original editor. [Update the skill](INSTALL.md#maintenance) and rebuild to a new filename. For fixed spacing in existing layers, [adjust their bindings](editable-figure/references/coordinates.md#贴边定位) and check for overlap after resizing.
+The builder and the read-only check flag out-of-range constants, entire columns beyond one end of a numeric axis, and possible clipping. **Older HTML files keep their original editor.** [Update the skill](INSTALL.md#maintenance), then run `python -B editable-figure/scripts/build.py --input saved.html -o updated.html` to rebuild a copy.
+
+At the original size, open **坐标轴 → 绘图区 → [轴外排版](editable-figure/references/coordinates.md#轴外排版)**. For example, keep site names aligned to the left edge and panel titles and rules aligned to the top. Review both directions per layer, deselect actual measurements and click **应用定位**. Undo the change or clear a selection to restore proportional scaling. The screenshot shows an older two-panel layout using numeric coordinates.
+
+![Choosing fixed margins by layer and direction](docs/images/axis-margins.png)
+
+Standard plots now allow automatic page growth by default, accounting for headings, ticks and guides. Fixed pages and explicit opt-outs are respected. Color bars can make room for notes on the right. For crowded panel titles, enable **同行标题横向避让** on their text layer. Review fixed pages, very narrow panels and dense ticks before exporting.
 
 ![The two-panel example with layer offsets for a header rule](docs/images/frame-layout.png)
 

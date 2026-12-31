@@ -22,11 +22,17 @@ function textRowAngles(plan, nodes) {
     const base =
       v.boxMode === "area" && canUseArea({ spec }) ? boundsOf([p, vertex(X, Y, row, enc, true)]).center : p;
     const [x, y] = link.anchor ? link.anchor(base) : base;
-    const key = Math.round(y * 10);
+    const key = Math.round((y+(plan.lv.spreadLabels ? v.dy||0 : 0)) * 10);
     if (!lines.has(key)) lines.set(key, []);
     lines.get(key).push({ id, v, x: x + (v.dx || 0) });
   }
   for (const line of lines.values()) {
+    if (line.length>1 && plan.lv.spreadLabels && line.every(({id,v})=>
+        v.align==="middle" && !v.angle && (!v.orient || v.orient==="fixed") &&
+        !v.lock && !v.boxMode && E[id]?.dx==null && E[id]?.dy==null)) {
+      plan.rowShifts ??= new Map();
+      spreadRow(line,plan.rowShifts);
+    }
     if (!line.some((q) => q.v.orient === "autoX")) continue;
     const items = line.sort((a, b) => a.x - b.x).map((it) => ({ ...it, ...paintedMetrics(it.v.text, it.v) }));
     const angle = horizontalAngle(
@@ -36,6 +42,29 @@ function textRowAngles(plan, nodes) {
     for (const { id } of items) angles.set(id, angle);
   }
   return angles;
+}
+
+// Pack only colliding runs. Pool adjacent blocks around their mean ideal
+// position, so even a middle collision can make room on either side.
+function spreadRow(line,shifts) {
+  const blocks=[];
+  let cursor=0;
+  for (const t of line.sort((a,b)=>a.x-b.x)) {
+    const width=paintedMetrics(t.v.text,t.v).width;
+    t.base=cursor+width/2;
+    cursor+=width+6;
+    let block={mean:t.x-t.base,count:1};
+    while (blocks.length && blocks.at(-1).mean>block.mean) {
+      const a=blocks.pop(), count=a.count+block.count;
+      block={mean:(a.mean*a.count+block.mean*block.count)/count,count};
+    }
+    blocks.push(block);
+  }
+  let i=0;
+  for (const block of blocks) for (let j=0;j<block.count;j++) {
+    const t=line[i++];
+    shifts.set(t.id,block.mean+t.base-t.x);
+  }
 }
 
 function textDirection(anchor, row, enc, X, Y, v, autoAngle) {
@@ -125,6 +154,7 @@ function annotationLabel(id, name, row, enc, X, Y, base, meta, occupied) {
     dir.align = "middle";
   }
   let [x, y] = plus(plus(anchor, dir.offset), meta.textInset || [0, 0]);
+  x+=meta.rowShift||0;
   const m = fit
     ? { width: fit.w || 0, up: (fit.h || 0) / 2, down: (fit.h || 0) / 2 }
     : labelMetrics(v.text, v);
@@ -167,8 +197,10 @@ function annotationLabel(id, name, row, enc, X, Y, base, meta, occupied) {
     const box=bounds();
     occupied.push(box);
     if (rec.get("paper").labelObstacles===occupied && !rec.get("L."+meta.spec?.id)?.val.clip &&
-        v.opacity!==0 && plot.expand && plot.expandLabels!==false && !paper.fixedSize)
-      extendForLabel(box);
+        v.opacity!==0) {
+      if (box.left>=plot.x+plot.w-1) (plot.sideNotes??=[]).push(box);
+      if (plot.expand && plot.expandLabels!==false && !paper.fixedSize) extendForLabel(box);
+    }
   }
   const drawStyle = { align: dir.align, angle: dir.angle, ...(oriented!=null?{text:oriented}:{}) };
   let origin = anchor,

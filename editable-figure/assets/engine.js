@@ -298,6 +298,10 @@ function scene(index, thumbnail = false, interactive = false, destinations = nul
     .map((s) => drawFree(s, !!E.additions?.some((c) => c.id === s.id)))
     .join("");
   if (f.type==="layers") relationNotices();
+  if (plot.expand && !paper.fixedSize) {
+    fitFurniture(rec.get("title"));
+    fitFurniture(rec.get("sub"));
+  }
   if (plot.outsideLabels) fitLabelExtents();
   return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(accessibleTitle)}" viewBox="0 0 ${paper.width} ${paper.height}" width="${paper.width}" height="${paper.height}">${paper.transparent ? "" : rect(0, 0, paper.width, paper.height, paper.color)}<g id="${mini ? "minicontent" + index : "content"}" transform="translate(${paper.left} ${paper.top})">${title}${sub}${chart}${labels}${vectors}</g></svg>`;
 }

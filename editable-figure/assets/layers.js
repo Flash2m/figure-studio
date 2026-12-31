@@ -128,6 +128,21 @@ function guideLength(id, v, required) {
   rec.get(id).lengthFloor = Math.max(25, Math.ceil(required));
   return Math.max(v.length, required);
 }
+// Resolve after all layers, independent of their z order. Keep the user's
+// full length as the requested value. The ramp and ticks share the fitted one.
+function fitRampLength(id,v,x,y,n) {
+  if (!plot.sideNotes || v.avoidNotes===false || v.lock || v.hide) return n;
+  const left=x+(v.dx||0), right=left+v.thick+v.gap+v.size*4;
+  const start=y+19+(v.dy||0);
+  let length=n;
+  for (const b of plot.sideNotes) {
+    if (b.right<=left || b.left>=right || b.top<=start) continue;
+    length=Math.min(length, Math.floor(b.top-start-v.size/2-6));
+  }
+  length=Math.max(25,length);
+  if (length<n) rec.get(id).fittedLength=length;
+  return length;
+}
 function layerGuide(spec, k, channel, top, index, enabled) {
   if (!["color", "radius"].includes(k)) return numericGuide(spec, k, channel, top, enabled);
   const ownerLayer = rec.get("L." + spec.id);
@@ -157,7 +172,8 @@ function layerGuide(spec, k, channel, top, index, enabled) {
     (v) => {
       const symbols=color?null:symbolValues(v,channel[k+"Min"],channel[k+"Max"]);
       const step=Math.max(v.size+5,2*largest+6);
-      const n = guideLength(id, v, color ? 0 : tickPins(v).length?step*Math.max(1,symbols.length-1):4*largest+12);
+      const requested = guideLength(id, v, color ? 0 : tickPins(v).length?step*Math.max(1,symbols.length-1):4*largest+12);
+      const n = color ? fitRampLength(id,v,x,y,requested) : requested;
       const advance = n + 70 + (color ? 0 : 2 * largest);
       rec.get(id).advance = advance;
       const legendText = (key, str, u, t, bold = false) =>
@@ -220,7 +236,9 @@ function layerGuide(spec, k, channel, top, index, enabled) {
       });
       if (enabled && !v.hide) {
         rec.get(id).edge = right + (v.dx || 0);
-        fitExtent(right, y + n + extra + (color ? 19 : 24 + 2 * largest) + v.size, v);
+        fitExtent(right, y + n + extra + (color ? 19 : 24 + 2 * largest) + v.size,
+          plot.expand ? {...v,autoFit:true} : v);
+        for (const key of ["title",...values.map(t=>t.key)]) fitFurniture(rec.get(id+"."+key),v);
       }
       return body;
     },
@@ -231,6 +249,7 @@ function layerGuide(spec, k, channel, top, index, enabled) {
 // values regardless of drawing order. The encoder never writes into input rows.
 function prepareLayer(spec, rows, axes) {
   spec = encodedSpec(spec);
+  axes = marginAxes(spec, axes);
   const { id: key, mark } = spec;
   const lid = "L." + key,
     kid = "K." + mark;
@@ -443,6 +462,7 @@ function layerChart(index) {
         stackY: plan.stack?.positions.get(row.id),
         dataRow: row,
         rowAngle: rowAngles?.get(id),
+        rowShift: plan.rowShifts?.get(id),
         tree: false,
         scope: "item",
         spec,
@@ -473,6 +493,9 @@ function layerChart(index) {
     }
     if (buffer && !off) body=buffer.paint();
     if (!off) content += `<g data-id="${lid}" ${lv.clip ? 'clip-path="url(#' + clip + ')"' : ""}>${body}${raised}</g>`;
+  }
+  for (const plan of plans) {
+    const {spec,lv,off}=plan, {id:key,encode:enc}=spec;
     for (const k of plan.mapped) {
       if (!enc[k]) continue;
       const guide = layerGuide(spec, k, lv, top, index, !off && lv[k + "On"]);

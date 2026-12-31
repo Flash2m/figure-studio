@@ -388,6 +388,7 @@ function properties(o) {
         num("w", "宽度 / X 轴", 40, 1800, 0.01, 0, t !== "heat") +
           num("h", "高度 / Y 轴", t === "heat" ? 35 : 40, 1800, 0.01, 0, t !== "heat") +
           (t === "heat" ? "" : aspectControls()) +
+          (t === "layers" ? button("reviewMargins","轴外排版") : "") +
           num("x", "左边距", -500, 1600, 1, 0, false) +
           num("y", "上边距", -500, 1200, 1, 0, false) +
           (t === "heat"
@@ -415,6 +416,8 @@ function properties(o) {
       size() +
         color("color", "文字颜色") +
         bool("autoFit", "越界时扩展画布") +
+        (o.channel==="color" ? bool("avoidNotes","避让右侧说明",true) +
+          (o.fittedLength ? "<small>当前色带已缩至 "+round(o.fittedLength)+" px，空间足够后恢复。</small>" : "") : "") +
         controls(id, {length:value}).num("length", "长度", min, max) +
         (o.channel === "color" ? num("thick", "色带宽度", 3, 55) : "") +
         num("gap", "文字间距", 0, 60) +

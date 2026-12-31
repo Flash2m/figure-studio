@@ -494,7 +494,8 @@ function numericGuide(spec, k, style, top, enabled) {
       item.advance = bottom - top + 42;
       if (enabled && !v.hide) {
         item.edge = right + (v.dx || 0);
-        fitExtent(right, bottom, v);
+        fitExtent(right, bottom, plot.expand ? {...v,autoFit:true} : v);
+        for (const key of ["title",...items.map(t=>t.key)]) fitFurniture(rec.get(id+"."+key),v);
       }
       return rect(x - 8, top - 22, right - x + 16, bottom - top + 30, "transparent") + body;
     },

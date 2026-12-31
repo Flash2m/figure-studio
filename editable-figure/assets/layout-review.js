@@ -291,12 +291,12 @@ function inspectPageLayout(fitting = false, checkMarkers = false, sample = null,
   }
   for (const o of records.values()) {
     // Inspect the resolved axis, including a changed range or layer binding.
-    // Only constant positions can be layout hints. Never infer from data rows.
+    // Entire field beyond one edge is a hint, never an automatic conversion.
     if (o.scope === "layer" && !o.val.hide && !o.val.clip && o.rows.length &&
         !records.get("K."+o.mark)?.val.hide) {
       for (const ch of positionChannels(o)) {
         const n = o.spec.encode[ch], axis = o.axes[ch[0].toUpperCase()];
-        if (Number.isFinite(n) && !axis.discrete && (n < axis.v.min || n > axis.v.max))
+        if (!o.val["margin"+ch[0].toUpperCase()] && outsideSide(o,ch,axis,n)!=null)
           add("anchor",o.id,ch,0);
       }
     }
@@ -345,7 +345,7 @@ function markersAvailable(){
 function showLayoutReview(checkMarkers=false,checkPairs=false) {
   const { groups, limited, error } = readLayoutReview(checkMarkers,checkPairs);
   const sideName = { top: "上", bottom: "下", left: "左", right: "右" };
-  const typeName = { anchor:"轴外常量", pointPair:"数据点可能重叠", outsideNode:"标记超出关联节点", groupColour:"独立颜色与组色不同", marker:"文字可能遮住数据点", constraint: "文字区域约束", relation: "联动与比例", clip: "绘图区裁剪", paper: "超出纸张", overlap: "文字可能重叠" };
+  const typeName = { anchor:"轴外定位", pointPair:"数据点可能重叠", outsideNode:"标记超出关联节点", groupColour:"独立颜色与组色不同", marker:"文字可能遮住数据点", constraint: "文字区域约束", relation: "联动与比例", clip: "绘图区裁剪", paper: "超出纸张", overlap: "文字可能重叠" };
   const shortName = (id) => {
     const o = rec.get(id);
     const text = o?.kind === "text" && o.val?.text;
@@ -392,7 +392,7 @@ function showLayoutReview(checkMarkers=false,checkPairs=false) {
     const count = samples.length;
     let desc = shortName(g.target);
     if (g.type==="anchor") desc+=" · "+g.side.toUpperCase()+" = "+rec.get(g.target).spec.encode[g.side]+
-      " 在轴范围外，调整轴长会改变离边距离。若需固定间距，请在源图层使用 frame 和 offset。";
+      " 位于轴范围外。若是排版，可在绘图区固定间距。真实读数请保留轴坐标。";
     else if (g.type==="outsideNode") desc+=" · 可开启边界限制，或保留当前尺寸";
     else if (g.type==="groupColour") desc+=" · "+shortName(g.second)+" 中有 "+count+" 项使用不同颜色";
     else if (g.type === "relation") {
@@ -453,6 +453,7 @@ function showLayoutReview(checkMarkers=false,checkPairs=false) {
     "版面检查",
     `<section id="layoutReview">
     <p role="status">${summary}</p>
+    ${groups.some(g=>g.type==="anchor") ? button("reviewMargins","轴外排版") : ""}
     ${["vector","heat"].includes(f.type)?"":'<label class="checkMarkers"><input type="checkbox" id="checkMarkers" '+(checkMarkers?"checked":"")+'>同时检查文字是否遮住数据点</label>'}
     ${markersAvailable()?'<label class="checkMarkers"><input type="checkbox" id="checkPairs" '+(checkPairs?"checked":"")+'>检查数据点之间的重叠</label>':""}
     ${checkPairs?'<small>根据点心与半径估算，忽略描边和 0.5 px 内的相交。异形点按近似圆计算。仅提示，不移动点。</small>':""}

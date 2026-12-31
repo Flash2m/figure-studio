@@ -291,6 +291,10 @@ function axis(key, range, categories, layout, spec, tables, main) {
     }
     const tip = edge + dir * v.tick * v.direction;
     ticks += hor ? line(t, edge, t, tip, v.color, v.thick) : line(edge, t, tip, t, v.color, v.thick);
+    if (plot.expand && !v.hide && v.opacity!==0 && !paper.fixedSize) {
+      const x=hor?t:tip, y=hor?tip:t, pad=v.thick/2;
+      extendForLabel({left:x-pad,right:x+pad,top:y-pad,bottom:y+pad});
+    }
     const tickId = id + ".t" + index;
     const place = places?.get(tickId);
     if (!v.labels) continue;
@@ -309,6 +313,7 @@ function axis(key, range, categories, layout, spec, tables, main) {
       },
       { tree: false, owner: id },
     );
+    if (!v.hide && v.opacity!==0) fitFurniture(rec.get(tickId));
     if (!hor) {
       const tick = rec.get(tickId).val;
       if (!tick.hide) {
@@ -336,14 +341,7 @@ function axis(key, range, categories, layout, spec, tables, main) {
     { angle: hor ? 0 : far ? 90 : -90, bold: true, color: v.color },
     { owner: id, ownSize: true, placement: titleAt },
   );
-  if(!v.hide && title && f.type==="layers" && plot.expand && plot.expandLabels!==false && !paper.fixedSize){
-    const t=rec.get(id+".title").val;
-    if(t.text&&!t.hide&&t.opacity!==0){
-      const [x,y]=titleAt;
-      extendForLabel(labelPolygon(x+(t.dx||0),y+(t.dy||0),labelMetrics(t.text,t),
-        {align:t.align||"middle",angle:t.angle||0},Math.max(2,(t.halo||0)/2)));
-    }
-  }
+  if (!v.hide && v.opacity!==0 && title) fitFurniture(rec.get(id+".title"));
   const spine = (coord, c, w) =>
     hor ? line(band.lo, coord, band.hi, coord, c, w) : line(coord, band.lo, coord, band.hi, c, w);
   const svg =

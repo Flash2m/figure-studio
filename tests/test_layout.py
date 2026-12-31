@@ -52,6 +52,86 @@ class FrameLayout(unittest.TestCase):
         self.layers["rule"]["yAxis"] = "guide"
         self.layers["rule"]["encode"]["y"] = 11
 
+    def test_field_margins(self):
+        self.layers["site"]["encode"]["x"]="left"
+        rows=self.figure["data"]["rows"]
+        for row in rows:
+            row["left"]=-3
+        hints=list(placement_warnings(self.figure))
+        self.assertEqual(len(hints),1)
+        self.assertIn("left",hints[0])
+        rows[1]["left"]=15
+        self.assertEqual(list(placement_warnings(self.figure)),[])
+        rows[1]["left"]=-2
+        self.figure["edits"]={"L.site":{"marginX":{"size":322,"edge":0}}}
+        self.assertEqual(list(placement_warnings(self.figure)),[])
+        build(self.doc)
+        for pin in ({"size":0,"edge":0},{"size":100,"edge":True},{"size":100,"edge":2},{}):
+            self.figure["edits"]["L.site"]["marginX"]=pin
+            with self.assertRaises(ValueError):
+                build(self.doc)
+
+    @unittest.skipUnless(os.getenv("FIGURE_STUDIO_BROWSER"), "optional Playwright UI test")
+    def test_margin_workflow(self):
+        from playwright.sync_api import sync_playwright
+        f=self.figure
+        f.pop("yLabels")
+        f.pop("bands")
+        f.update(frame=dict(x=100,y=140,w=800,h=440),axisStyle={},axes=[],
+                 xRange=[0,10,2],yRange=[0,10,2],layers=[])
+        f["data"]["header"][0]["above"]=11
+        for key,mark,x in [("symbol","point",9.5),("note","text",10.2)]:
+            enc=dict(x=x,y="above")
+            if mark=="text":
+                enc["text"]="time"
+            f["layers"].append(dict(id=key,name=key,data="header",mark=mark,
+                encode=enc,clip=False,style=dict(avoid=False,leader=False) if mark=="text" else {}))
+        with TemporaryDirectory() as folder, sync_playwright() as pw:
+            path=Path(folder)/"example.html"
+            path.write_text(build(self.doc),encoding="utf8")
+            browser=pw.chromium.launch(channel=os.environ["FIGURE_STUDIO_BROWSER"],headless=True)
+            page=browser.new_page(offline=True,viewport={"width":1540,"height":940})
+            page.set_default_timeout(3500)
+            page.goto(path.as_uri())
+            find=page.locator
+            def gap():
+                symbol=find('#art [data-id="L.symbol"] circle').first
+                note=find('#art [data-id="L.note"] text').first
+                return float(note.get_attribute("x"))-float(symbol.get_attribute("cx"))
+            def review():
+                find('#fields [data-action="reviewMargins"]').click()
+            def resize(w):
+                field=find('#fields input[type="number"][data-prop="w"]')
+                field.fill(str(w))
+                field.press("Enter")
+            find('#tree [data-pick="plot"]').click()
+            review()
+            find('#modal [data-action="close"]').first.click()
+            self.assertTrue(find('header [data-action="undo"]').is_disabled())
+            review()
+            find("#applyMargins").click()
+            resize(360)
+            self.assertAlmostEqual(gap(),56)
+            review()
+            find("#toggleMargins").click()
+            find("#applyMargins").click()
+            self.assertAlmostEqual(gap(),25.2)
+            page.keyboard.press("Control+z")
+            self.assertAlmostEqual(gap(),56)
+            resize(1020)
+            self.assertAlmostEqual(gap(),56)
+            self.assertGreater(float(find("#art svg").get_attribute("height")),580)
+            with page.expect_download() as event:
+                find('header [data-action="save"]').click()
+            saved=Path(folder)/"saved.html"
+            event.value.save_as(saved)
+            doc=read(saved)
+            self.assertEqual(doc["figures"][0]["data"],f["data"])
+            self.assertEqual(list(placement_warnings(doc["figures"][0])),[])
+            page.goto(saved.as_uri())
+            self.assertAlmostEqual(gap(),56)
+            browser.close()
+
     def test_review_and_rebuild(self):
         clean = copy.deepcopy(self.figure)
         self.legacy()

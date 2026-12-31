@@ -197,6 +197,7 @@ function panelShortcuts(pane,o) {
     decorateMulti(box);
   } else if (o) connectQuickRows(pane,box,o);
   if (box.children.length) top.append(box);
+  if (o?.kind==="plot" && !multi) move(pane.querySelector('[data-action="reviewMargins"]'));
   if (o?.kind==="guide" && !multi) move(primaryBlock(pane,"guideRamp"));
   if (!multi) {
     move(pane.querySelector(":scope > .grid-shortcuts"));

@@ -2,6 +2,16 @@
 import math
 import re
 
+def field_side(f, layer, value, lo, hi):
+    """Only suggest a layout review for an entire column on one side."""
+    if not isinstance(value, str) or layer.get("layout") or layer.get("stack"):
+        return False
+    rows = f.get("data", {}).get(layer["data"])
+    if not isinstance(rows, list) or not rows:
+        return False
+    values = [r.get(value) for r in rows]
+    return all(type(n) in (int, float) for n in values) and (max(values) < lo or min(values) > hi)
+
 def placement_warnings(f):
     """Flag possible layout mistakes, without interpreting measurements as decoration."""
     if f["type"] != "layers":
@@ -40,7 +50,7 @@ def placement_warnings(f):
                     issues.append(f"{ch} 锚点在区外，检查「裁剪至绘图区」")
                 continue
             token = override.get(key+"Axis", layer.get(key+"Axis", key))
-            if type(value) not in (int, float) or token not in axes:
+            if override.get("margin"+key.upper()) or token not in axes:
                 continue
             bounds, style = axes[token]
             ident = "axis"+token if token in ("x","y") else "axis."+token
@@ -49,7 +59,9 @@ def placement_warnings(f):
                     or style.get("alignMode", "off") != "off" or style.get("compactBy")):
                 continue  # only report static numeric ranges
             lo, hi = style.get("min", bounds[0]), style.get("max", bounds[1])
-            if not lo <= value <= hi:
+            if not clip and field_side(f, layer, value, lo, hi):
+                issues.append(f"{ch} 字段 {value} 整列位于轴 {token} [{lo}, {hi}] 同一侧之外，请核对是否为排版")
+            elif type(value) in (int, float) and not lo <= value <= hi:
                 hidden = "隐藏" if style.get("hide") else ""
                 issues.append(f"{ch}={value} 超出{hidden}轴 {token} [{lo}, {hi}]，改轴长时会随比例移动")
         if issues:
@@ -365,6 +377,17 @@ def check_layers(f, need, safe_style):
         need(0 <= style.get("opacity",1) <= 1, "Opacity must be 0 to 1")
         mapping = layer["encode"]
         edits = f.get("edits",{}).get("L."+key,{})
+        for direction in ("X", "Y"):
+            prop = "margin"+direction
+            if prop in edits:
+                pin = edits[prop]
+                need(isinstance(pin, dict) and set(pin) == {"size", "edge"}
+                     and number(pin["size"]) and pin["size"] > 0
+                     and number(pin["edge"]) and (pin["edge"] in (0,1) or mark=="text" and pin["edge"]==-1)
+                     and not layer.get("space")
+                     and (mark=="path" or any(ch in mapping and not isinstance(mapping[ch],dict)
+                             for ch in (direction.lower(),direction.lower()+"2"))),
+                     f"Invalid layout margin on {key}.{prop}")
         for ch in ("x","x2","y","y2"):
             binding = mapping.get(ch)
             if isinstance(binding,dict):

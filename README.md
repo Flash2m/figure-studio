@@ -7,7 +7,7 @@
 [**下载五图示例**](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-demo.html) · [**下载离线图鉴**](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-gallery.zip) · [**只下载技能**](https://github.com/Flash2m/figure-studio/releases/latest/download/editable-figure.zip)
 
 <!-- figure-studio-release -->
-> **[v0.2.0](https://github.com/Flash2m/figure-studio/releases/tag/v0.2.0) · 本版更新**　调整轴长时，分栏线、图例点和行名可与绘图区保持固定间距。构建时和「版面检查」会提示可能随轴长漂移的轴外常量。
+> **[v0.3.0](https://github.com/Flash2m/figure-studio/releases/tag/v0.3.0) · 本版更新**　调整轴长时，可在「绘图区 → 轴外排版」按图层固定标题、脚注、图例和侧栏的间距。自动扩纸会为标题、刻度和数值图例留出空间。
 <!-- /figure-studio-release -->
 
 ![Figure Studio 实际编辑界面。左侧是图集和图层，中间是 6,400 个模拟点，右侧可直接调整坐标轴。](docs/images/studio.png)
@@ -122,7 +122,13 @@ python -B editable-figure/scripts/build.py --input editable-figure/references/fr
 python -B editable-figure/scripts/build.py --input saved.html --check-layout
 ```
 
-构建时会提示可疑的轴外常量和裁剪设置。第二条命令只读检查已有文件。浏览器中的「版面检查」可按当前范围定位轴外常量。提示不会改写数据，有意使用的轴外数值可以保留。旧 HTML 自带原编辑器，按[更新说明](INSTALL.md#maintenance)安装新版后另存重建。需要固定间距的旧图层请按[贴边定位](editable-figure/references/coordinates.md#贴边定位)调整绑定，仍需实际试调和检查重叠。
+构建和只读检查会提示轴外常量、整列位于数值轴同一侧之外的字段，以及可能的裁剪。**旧 HTML 自带原编辑器**，按[更新说明](INSTALL.md#maintenance)安装新版后，用 `python -B editable-figure/scripts/build.py --input saved.html -o updated.html` 另存新版。
+
+在原尺寸打开「坐标轴 → 绘图区 → [轴外排版](editable-figure/references/coordinates.md#轴外排版)」。例如，把站点名固定到左边，分栏标题和线固定到上边。按图层核对两个方向，取消勾选实际读数，点「应用定位」。可以撤销，也可以取消勾选恢复随轴缩放。下图演示用数值轴定位的旧版双栏图。
+
+![在轴外排版窗口按图层和方向设置固定间距](docs/images/axis-margins.png)
+
+常规坐标图默认允许扩纸，标题、刻度和图例也计入所需空间。固定纸张和显式关闭扩纸的设置保留。色标可以避开右侧说明，多栏标题过挤时可在整层开启「同行标题横向避让」。固定尺寸、极窄图和密集刻度仍需在导出前检查。
 
 ![双栏模拟图的分栏线与整层贴边定位设置](docs/images/frame-layout.png)
 

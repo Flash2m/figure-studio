@@ -1462,6 +1462,8 @@ function action(a) {
       if (E.series) delete E.series.axisGap;
     });
   if (a === "frameOriginal" || a === "frameSquare") return aspectPreset(a === "frameOriginal");
+  if (a === "reviewMargins") return reviewMargins();
+  if (a === "layerMargins") return reviewMargins(o.id);
   if (a === "heatReset")
     return act(() => {
       if (E.plot) {

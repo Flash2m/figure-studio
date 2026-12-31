@@ -15,7 +15,7 @@ description: 用 Figure Studio 生成或续改能离线调色、改轴、移动�
 | 要表达的关系 | 使用的说明 |
 | --- | --- |
 | 数值轴同步、双轴对齐、分轨、对数、组距、重排、隐藏后收拢、环形与三元组成 | [坐标和布局](references/coordinates.md) |
-| 固定边距、图例点字跟随、旧图改轴后错位 | [双栏示例](references/frame-layout.json) · [改轴复核](references/coordinates.md#改轴复核) |
+| 固定边距、色标避让、旧图改轴后错位 | [双栏示例](references/frame-layout.json) · [轴外排版](references/coordinates.md#轴外排版) · [改轴复核](references/coordinates.md#改轴复核) |
 | 集合配色与显隐、动态文字、共用半径、路径顶点、文字区域约束、标注与避让 | [元素之间的关系](references/links.md) |
 | 数值决定样式、多节点色阶、固定刻度、图例与重算 | [映射与计算](references/composition.md) |
 | 点与矩形选区、分母、跨层分组汇总、加权读数、绘图数据与筛选 | [按数据选择](references/regions.md) |

@@ -1782,6 +1782,14 @@ body[data-mode="pin"] #art [data-id]:hover > :is(rect, circle, ellipse, path, li
 }
 .checkMarkers {display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);margin:8px 0 12px;cursor:pointer}
 .checkMarkers input {accent-color:var(--blue)}
+#marginReview {font-size:14px;line-height:1.55}
+.marginRows {max-height:48vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.marginRows>div {display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(77px,24%));align-items:center;padding:8px 12px;gap:4px;border-bottom:1px solid var(--line)}
+.marginRows>div:first-child {position:sticky;top:0;background:#f1f5ff}
+.marginRows span {overflow-wrap:anywhere}
+.marginRows small {display:block;color:var(--muted)}
+.marginRows label {cursor:pointer;font-size:13px}
+.marginRows input {accent-color:var(--blue);vertical-align:middle}
 .checkList {
   max-height: 41vh;
   overflow: auto;

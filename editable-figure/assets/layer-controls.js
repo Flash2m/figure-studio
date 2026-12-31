@@ -61,7 +61,7 @@ function layerMembers(o) {
 }
 function frameAnchorPanel(o) {
   const {encode} = o.spec;
-  let fields = "";
+  let fields = marginChoices(rec.values()).some(e=>e.o===o) ? button("layerMargins","轴外排版") : "";
   for (const ch of positionChannels(o)) {
     if (encode[ch]?.frame == null) continue;
     const {frame, offset = 0} = encode[ch];
@@ -141,6 +141,8 @@ function markControls(o) {
         ])) +
         (auto("angle") ? "" : angle()) +
         bool("avoid", "自动避让") +
+        (layer && !spec.space && !spec.layout ? bool("spreadLabels","同行标题横向避让")+
+          "<small>同层水平居中的文字挤在一起时向两侧让开。单项锁定或手调位置后保留该行。</small>" : "") +
         bool("leader", "移动时引线") +
         num("dx", "水平偏移", -500, 500, 0.5, 0, false) +
         num("dy", "垂直偏移", -500, 500, 0.5, 0, false);
