@@ -1,4 +1,4 @@
-# Figure Studio · Agent installation guide
+# PlotBeak · Agent installation guide
 
 [中文安装表](README.md#按工具安装) · [English quick start](README.en.md) · [Skill entry point](editable-figure/SKILL.md)
 
@@ -15,7 +15,7 @@ Use this procedure when the user requests an installation. For a trial, use [the
 
 ## 1. Obtain a working copy
 
-Use the user's existing clone if available. Otherwise clone into a new directory. When the user supplies a specific release, check out that version. Do not embed credentials in the URL. If the repository is private and access fails, request access through the user's normal GitHub sign-in or use a local source archive they provide.
+Use the user's existing clone if available. Otherwise clone into a new directory. When the user supplies a specific release, check out that version. Do not embed credentials in the URL. If GitHub is unavailable, use a local source archive when provided.
 
 ```sh
 git clone --depth 1 https://github.com/Flash2m/figure-studio.git
@@ -46,7 +46,7 @@ The example below is for Codex. Substitute the selected argument. Choose a new d
 
 ```sh
 python install.py codex --dry-run
-python install.py codex --demo figure-studio-demo.html
+python install.py codex --demo plotbeak-demo.html
 ```
 
 By default `codex` uses `~/.agents/skills/`. If the target does not exist and there is already an `editable-figure` under `$CODEX_HOME/skills/` (default `~/.codex/skills/`), the installer checks that copy first. If the target differs, stop and preserve it. Never replace an existing installation just to make verification pass.
@@ -57,10 +57,10 @@ By default `codex` uses `~/.agents/skills/`. If the target does not exist and th
 2. If the user wants a demo or an installation check, use the installed builder. The `--demo` option above already does this. For manual installs, run the following with the installed directory as the working directory and choose a new output path.
 
    ```sh
-   python -B scripts/build.py --demo -o ../figure-studio-demo.html
+   python -B scripts/build.py --demo -o ../plotbeak-demo.html
    ```
 
-3. Verify five synthetic figures in the demo. Open it offline if possible. For a non-browser check, run `python -B scripts/build.py --input ../figure-studio-demo.html --extract -o ../check.json` from the installed directory, adjusting paths as needed. Inspect `figures` and the `synthetic` flags.
+3. Verify five synthetic figures in the demo. Open it offline if possible. For a non-browser check, run `python -B scripts/build.py --input ../plotbeak-demo.html --extract -o ../check.json` from the installed directory, adjusting paths as needed. Inspect `figures` and the `synthetic` flags.
 4. Check the host's skill list if accessible. If the current session has cached discovery, start a fresh session or tell the user to do so. In Codex, try `$editable-figure`. In Claude Code, try `/editable-figure`. In other hosts, ask to use `editable-figure` by name.
 5. Report the selected host, scope, installed path, demo path and what was actually verified. A successful build establishes that Python and the editor assets work. Report host discovery separately.
 

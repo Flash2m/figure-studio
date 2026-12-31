@@ -323,7 +323,7 @@ function readLayoutReview(checkMarkers=false,checkPairs=false) {
     return inspectPageLayout(false,checkMarkers,null,checkPairs);
   } catch (err) {
     // A viewer without full SVG measurement should still be able to export.
-    console.warn("Figure Studio layout check", err);
+    console.warn("PlotBeak layout check", err);
     return { groups: [], error: true };
   }
 }

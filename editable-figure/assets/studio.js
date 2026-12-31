@@ -51,7 +51,7 @@ const tools = {
 };
 function mount() {
   $("#app").innerHTML =
-    `<header><div class="brand"><svg width="31" height="31" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#4d57ce"/><path d="M8 23V9h16M13 23v-9h9M18 23v-4h4" stroke="white" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Figure Studio</div>
+    `<header><div class="brand" title="PlotBeak · 啄图"><img width="31" height="31" src="__PLOTBEAK_ICON__" alt="">PlotBeak</div>
  <div class="project">${esc(project.name || "未命名图集")}</div><span id="dirty"></span><div class="spacer"></div>
  ${tool("undo", "撤销 (Ctrl+Z)")}${tool("redo", "重做 (Ctrl+Shift+Z)")}<b class="sep"></b>${tool("help", "使用帮助")}${button("save", "保存可编辑版", "save")}<button class="primary" data-action="export">${ic("export")}导出图片${ic("down")}</button></header>
  <main><aside id="left"><div class="caption">图形<span>${project.figures.length}</span></div><div id="gallery"></div>
@@ -1425,7 +1425,7 @@ function action(a) {
   }
   if (a === "json") {
     project.active = active;
-    return download("FigureStudio.json", serialize(project), "application/json");
+    return download("PlotBeak.json", serialize(project), "application/json");
   }
   if (a === "save") return saveHtml(false);
   if (a === "reviewLayout") return showLayoutReview();

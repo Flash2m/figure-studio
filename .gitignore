@@ -1,5 +1,5 @@
 # The development workspace also contains private project files.
-# Opt in only the files distributed with Figure Studio.
+# Opt in only the files distributed with PlotBeak.
 /*
 !/.gitignore
 !/.gitattributes

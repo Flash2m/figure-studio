@@ -1,23 +1,23 @@
-# Figure Studio
+# <img src="editable-figure/assets/plotbeak.svg" width="34" alt=""> PlotBeak · 啄图
 
 [English](README.en.md) · [给 AI 的安装说明](INSTALL.md) · [下载与更新](https://github.com/Flash2m/figure-studio/releases/latest) · [编辑手册](editable-figure/references/editing.md)
 
-**让 AI 把数据画成图，自己在浏览器里改到满意。** 一份 HTML 包含图形、绘图数据和编辑器。双击打开，直接点选坐标轴、图例、数据点或文字，改完另存一份，下一次还能接着调。
+**AI 出图，你来点睛。** PlotBeak 把科研图表、绘图数据和离线编辑器装进一份 HTML。双击打开，直接点选坐标轴、图例、数据点或文字，改完另存一份，下一次还能接着调。
 
 [**下载五图示例**](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-demo.html) · [**下载离线图鉴**](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-gallery.zip) · [**只下载技能**](https://github.com/Flash2m/figure-studio/releases/latest/download/editable-figure.zip)
 
 <!-- figure-studio-release -->
-> **[v0.3.0](https://github.com/Flash2m/figure-studio/releases/tag/v0.3.0) · 本版更新**　调整轴长时，可在「绘图区 → 轴外排版」按图层固定标题、脚注、图例和侧栏的间距。自动扩纸会为标题、刻度和数值图例留出空间。
+> **[v0.3.1](https://github.com/Flash2m/figure-studio/releases/tag/v0.3.1) · 本版更新**　Figure Studio 更名为 PlotBeak（啄图）。继续使用 editable-figure 即可，旧版图集和样式文件仍可用。
 <!-- /figure-studio-release -->
 
-![Figure Studio 实际编辑界面。左侧是图集和图层，中间是 6,400 个模拟点，右侧可直接调整坐标轴。](docs/images/studio.png)
+![PlotBeak 实际编辑界面。左侧是图集和图层，中间是 6,400 个模拟点，右侧可直接调整坐标轴。](docs/images/studio.png)
 
 ## 让 AI 帮你安装
 
-把下面这段发给能访问本机文件和终端的 AI。仓库为私有时，AI 所在环境也需要有该仓库的读取权限。
+把下面这段发给能访问本机文件和终端的 AI。
 
 ```text
-请从 https://github.com/Flash2m/figure-studio 安装 Figure Studio。
+请从 https://github.com/Flash2m/figure-studio 安装 PlotBeak。
 阅读 README.md 和 INSTALL.md，识别你当前运行的工具，使用对应的用户级安装方式。
 只安装 editable-figure，不覆盖已有修改。如果已安装相同版本，直接复用。
 用安装后的 scripts/build.py 生成一份新的五图演示 HTML，告诉我保存位置、技能目录和调用方法。

@@ -102,7 +102,7 @@ def demos():
     label("DNA",724,360,"#96533f",16)
     vector=fig("vector","矢量机制示意图","Signal transduction","From ligand binding to gene regulation",
         shapes=shapes,source="原创分层矢量示意图。通用概念示例，不表示特定实验结果。可移动、缩放、改色、调整箭头及多边形节点。")
-    return {"version":1,"name":"Figure Studio  ·  示例图集","figures":[bar,line,umap,heat,vector]}
+    return {"version":1,"name":"PlotBeak  ·  示例图集","figures":[bar,line,umap,heat,vector]}
 
 if __name__=="__main__":
     import json

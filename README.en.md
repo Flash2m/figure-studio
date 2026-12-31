@@ -1,23 +1,23 @@
-# Figure Studio
+# <img src="editable-figure/assets/plotbeak.svg" width="34" alt=""> PlotBeak
 
 [简体中文](README.md) · [Installation for AI agents](INSTALL.md) · [Downloads](https://github.com/Flash2m/figure-studio/releases/latest)
 
-**Build a scientific figure with your AI assistant, then refine it in the browser.** A single HTML file contains the figure, its plotting data and an offline editor. Select an axis, point or label to edit it. Save a new editable copy or export SVG and PNG. The editor interface and detailed reference guides are in Chinese.
+**AI draws. You refine.** PlotBeak packages a scientific figure, its plotting data and an offline editor in a single HTML file. Select an axis, point or label to edit it. Save a new editable copy or export SVG and PNG. The editor interface and detailed reference guides are in Chinese.
 
 [Try five figures](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-demo.html) · [Get the full gallery](https://github.com/Flash2m/figure-studio/releases/latest/download/figure-studio-gallery.zip) · [Download the skill](https://github.com/Flash2m/figure-studio/releases/latest/download/editable-figure.zip)
 
 <!-- figure-studio-release -->
-> **[v0.3.0](https://github.com/Flash2m/figure-studio/releases/tag/v0.3.0) · What's new**　Keep headings, footnotes, legend markers and side panels aligned as axes resize. Automatic page growth makes room for headings, tick labels and numeric guides.
+> **[v0.3.1](https://github.com/Flash2m/figure-studio/releases/tag/v0.3.1) · What's new**　Figure Studio is now PlotBeak. Use the same editable-figure skill with your existing HTML projects and style files.
 <!-- /figure-studio-release -->
 
-![The offline editor showing 6,400 synthetic points, figure thumbnails, layers and axis controls](docs/images/studio.png)
+![The offline PlotBeak editor showing 6,400 synthetic points, figure thumbnails, layers and axis controls](docs/images/studio.png)
 
 ## Ask your agent to install it
 
 Copy this into an agent with access to your terminal, files and the repository.
 
 ```text
-Install Figure Studio from https://github.com/Flash2m/figure-studio.
+Install PlotBeak from https://github.com/Flash2m/figure-studio.
 Read README.md and INSTALL.md. Identify your host and use its user-level installation.
 Install only editable-figure. Reuse a matching copy and preserve local changes.
 Build a new five-figure demo with the installed skill. Report the paths and how to invoke it.

@@ -66,7 +66,7 @@ function openDataReview() {
   popup("核对数据 · "+f.name,'<div id="dataReview"><h3>当前图</h3>'+
     (current||'<p>未发现失去对应记录的单项设置或已配置汇总的匹配问题。</p>')+
     '<small>按图层和记录 ID 判断归属。原 ID 被另一条记录复用时，单项设置仍会沿用。手写标题、分析结论和数据含义需要人工确认。</small>'+
-    '<div class="twobtn">'+button("importTable","导入新表")+'</div><h3>与旧版对照</h3><p>选择以前保存的 Figure Studio 图集或工程 JSON。按表名和记录 ID 比较输入，仅在本地读取，不更改当前图。</p>'+
+    '<div class="twobtn">'+button("importTable","导入新表")+'</div><h3>与旧版对照</h3><p>选择以前保存的 PlotBeak 图集或工程 JSON。按表名和记录 ID 比较输入，仅在本地读取，不更改当前图。</p>'+
     '<label class="dataFile">选择旧版文件<input type="file" accept=".html,.json" id="oldProject"></label><span id="oldName"></span>'+
     '<div id="oldPicker"></div><div id="dataDiff" aria-live="polite"></div>'+
     '<div class="twobtn">'+button("relations","联动设置")+button("close","返回编辑")+'</div></div>');
@@ -85,7 +85,7 @@ function parseComparisonInput(raw) {
   let d;
   try { d=JSON.parse(match?match[1]:text); } catch {}
   if (d?.version!==1 || !Array.isArray(d.figures))
-    throw Error("请选择 Figure Studio 保存的可编辑 HTML 或工程 JSON。");
+    throw Error("请选择 PlotBeak 保存的可编辑 HTML 或工程 JSON。");
   const choices=d.figures.filter(fig=>fig?.type==="layers" && fig.data && typeof fig.data==="object" && !Array.isArray(fig.data));
   if (!choices.length) throw Error("文件中没有按表和记录 ID 组织的通用图层。");
   return choices;

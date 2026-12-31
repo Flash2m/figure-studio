@@ -1,6 +1,6 @@
-"""Package a declarative Figure Studio document into a self-contained editor."""
+"""Package a declarative PlotBeak document into a self-contained editor."""
 from pathlib import Path
-import argparse,json,math,re,sys
+import argparse,base64,json,math,re,sys
 ASSETS=Path(__file__).resolve().parents[1]/"assets"
 # One sequence for the offline runtime. No external assets are loaded by the viewer.
 RUNTIME = (
@@ -164,7 +164,10 @@ def build(doc):
     check(doc)
     def load(name):return (ASSETS/name).read_text(encoding="utf-8")
     data=json.dumps(doc,ensure_ascii=False,allow_nan=False,separators=(",",":")).replace("<",r"\u003c")
-    return load("shell.html").replace("/*STYLE*/",load("studio.css")).replace("/*CODE*/","\n".join(load(file) for file in RUNTIME)).replace("<!--DOCUMENT-->",data,1)
+    icon="data:image/svg+xml;base64,"+base64.b64encode(load("plotbeak.svg").encode()).decode("ascii")
+    return (load("shell.html").replace("/*STYLE*/",load("studio.css"))
+            .replace("/*CODE*/","\n".join(load(file) for file in RUNTIME))
+            .replace("__PLOTBEAK_ICON__",icon).replace("<!--DOCUMENT-->",data,1))
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     src=ap.add_mutually_exclusive_group(required=True)

@@ -64,6 +64,10 @@ class Installation(unittest.TestCase):
         self.command(*cli, "--demo", "demo.html")
         self.command(*cli)
         build = self.home / ".agents/skills" / SKILL / "scripts/build.py"
+        html = (self.work / "demo.html").read_text(encoding="utf-8")
+        self.assertIn("<title>PlotBeak", html)
+        self.assertIn("data:image/svg+xml;base64,", html)
+        self.assertNotIn("__PLOTBEAK_ICON__", html)
         self.command(build, "--input", "demo.html", "--extract", "-o", "album.json")
         album = json.loads((self.work / "album.json").read_text(encoding="utf-8"))
         self.assertEqual(len(album["figures"]), 5)

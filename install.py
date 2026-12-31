@@ -1,4 +1,4 @@
-"""Install the bundled Figure Studio skill locally, without downloading anything."""
+"""Install the bundled PlotBeak skill locally, without downloading anything."""
 
 import argparse
 import os
@@ -47,14 +47,14 @@ def skill_files():
     files = [Path("SKILL.md")]
     for folder, extensions in (
         ("agents", {".yaml"}),
-        ("assets", {".js", ".css", ".html"}),
+        ("assets", {".js", ".css", ".html", ".svg"}),
         ("references", {".json", ".md"}),
         ("scripts", {".py"}),
     ):
         for path in sorted((SOURCE / folder).iterdir()):
             if not path.name.startswith(".") and path.suffix in extensions:
                 files.append(path.relative_to(SOURCE))
-    for required in ("scripts/build.py", "assets/shell.html", "references/format.md"):
+    for required in ("scripts/build.py", "assets/shell.html", "assets/plotbeak.svg", "references/format.md"):
         if Path(required) not in files:
             raise ValueError(f"Incomplete checkout, missing {required}")
     for rel in files:
@@ -122,4 +122,4 @@ if __name__ == "__main__":
     try:
         main()
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
-        sys.exit(f"Figure Studio: {exc}")
+        sys.exit(f"PlotBeak: {exc}")

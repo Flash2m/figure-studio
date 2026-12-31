@@ -218,7 +218,7 @@ function readSwatch(raw) {
   try {
     payload = JSON.parse(raw.replace(/^\uFEFF/, ""));
   } catch {
-    throw Error("请选择 Figure Studio 导出的样式 JSON。");
+    throw Error("请选择 PlotBeak 导出的样式 JSON。");
   }
   const { format, version, type, values } = payload || {};
   if (
@@ -465,7 +465,7 @@ function swatchAction(action, o) {
     if (!payload) return notify("没有可复用的外观属性。");
     if (action === "saveStyle")
       return download(
-        "Figure Studio - " + swatchTypes[payload.type] + "样式.json",
+        "PlotBeak - " + swatchTypes[payload.type] + "样式.json",
         JSON.stringify(payload, null, 2),
         "application/json",
       );
